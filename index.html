@@ -235,7 +235,26 @@
     .slot-pill.req { background: var(--bad-bg); color: var(--bad); }
     .slot-pill.opt { background: var(--ok-bg); color: var(--ok); }
 
-    .drive-frame { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+    /* Drive */
+    .drive-toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .drive-toolbar select {
+      flex: 1;
+      min-width: 190px;
+    }
+    .drive-add-panel {
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #FAF6F7;
+    }
+    .drive-frame { width: 100%; height: 480px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
     .section { display: none; }
     .section.active { display: block; }
 
@@ -277,6 +296,9 @@
       .main { margin-left: 0; padding: 16px 14px 90px; }
       .year-grid { grid-template-columns: 1fr; }
       .hero h2 { font-size: 24px; }
+      .topbar-right { width: 100%; justify-content: space-between; }
+      #global-search { flex: 1; width: auto !important; min-width: 0; }
+      .drive-frame { height: 58vh; min-height: 360px; }
     }
   </style>
 </head>
@@ -536,15 +558,28 @@
     <!-- DRIVE -->
     <section class="section" id="sec-drive">
       <div class="card">
-        <div class="card-head"><h3>Mis carpetas de Google Drive</h3></div>
-        <div class="form-row">
-          <input type="text" id="drive-name" placeholder="Nombre (ej: Apuntes Neuro)" />
-          <input type="text" id="drive-url" class="grow" placeholder="Link o ID de la carpeta de Google Drive" />
-          <button class="btn" onclick="addDrive()">+ Guardar carpeta</button>
+        <div class="card-head">
+          <h3>Mis carpetas de Google Drive</h3>
+          <button class="btn-soft" type="button" onclick="toggleDriveForm()">+ Nueva carpeta</button>
         </div>
-        <div class="form-row" id="drive-tabs"></div>
+
+        <div class="drive-add-panel" id="drive-add-panel" style="display:none;">
+          <div class="form-row" style="margin-bottom:8px;">
+            <input type="text" id="drive-name" class="grow" placeholder="Ej: 2° Año · Sistemas II" />
+            <input type="text" id="drive-url" class="grow" placeholder="Link o ID de carpeta de Drive" />
+            <button class="btn" onclick="addDrive()">Guardar</button>
+          </div>
+          <small style="color:var(--muted);">Tip: poné año o código adelante para ordenar más rápido.</small>
+        </div>
+
+        <div class="drive-toolbar">
+          <select id="drive-select" onchange="selectDrive(Number(this.value))"></select>
+          <a class="btn-soft" id="drive-ext-link" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none;">Abrir en Drive ↗</a>
+          <button class="btn-danger" id="drive-del-btn" onclick="deleteActiveDrive()" style="display:none;">Quitar</button>
+        </div>
+
         <iframe id="drive-frame" class="drive-frame" src="" title="Vista previa de Drive" style="display:none;"></iframe>
-        <p id="drive-empty" style="font-size:13px;color:var(--muted);">Todavía no seleccionaste ninguna carpeta.</p>
+        <p id="drive-empty" style="font-size:13px;color:var(--muted);">Todavía no guardaste carpetas.</p>
       </div>
     </section>
 
@@ -587,8 +622,7 @@
       events: [],
       schedule: [],
       drives: [],
-      activeDriveId: null,
-
+      activeDriveId: null
     };
 
     let state = loadState();
@@ -629,7 +663,7 @@
         materia: state.materias,
         event: state.events,
         schedule: state.schedule,
-        drive: state.drives,
+        drive: state.drives
       };
       const arr = listMap[entry.type];
       if (arr) {
@@ -850,23 +884,35 @@
       const m = input.match(/\/folders\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/);
       return m ? m[1] : input.trim();
     }
+    function toggleDriveForm() {
+      const panel = document.getElementById('drive-add-panel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
     function addDrive() {
       const name = document.getElementById('drive-name').value.trim();
       const raw = document.getElementById('drive-url').value.trim();
       if (!name || !raw) return;
       const id = Date.now();
       state.drives.push({ id, name, folderId: extractDriveId(raw) });
+      state.drives.sort((a, b) => a.name.localeCompare(b.name, 'es'));
       state.activeDriveId = id;
       document.getElementById('drive-name').value = '';
       document.getElementById('drive-url').value = '';
+      document.getElementById('drive-add-panel').style.display = 'none';
       saveState();
     }
-    function selectDrive(id) { state.activeDriveId = id; saveState(); }
+    function selectDrive(id) {
+      state.activeDriveId = id || null;
+      saveState();
+    }
+    function deleteActiveDrive() {
+      if (state.activeDriveId) delDrive(state.activeDriveId);
+    }
     function delDrive(id) {
       const idx = state.drives.findIndex(d => d.id === id);
       if (idx === -1) return;
       const [item] = state.drives.splice(idx, 1);
-      if (state.activeDriveId === id) state.activeDriveId = state.drives[0]?.id || null;
+      state.activeDriveId = state.drives[0]?.id || null;
       pushUndo('drive', item.name, item, idx);
       saveState();
     }
@@ -1158,11 +1204,26 @@
 
       renderTimetable();
 
-      document.getElementById('drive-tabs').innerHTML = state.drives.map(d => `
-        <div style="display:inline-flex;align-items:center;gap:4px;">
-          <button class="${d.id === state.activeDriveId ? 'btn' : 'btn-soft'}" onclick="selectDrive(${d.id})">${d.name}</button>
-          <button class="btn-danger" onclick="delDrive(${d.id})" title="Quitar">✕</button>
-        </div>`).join('');
+      const qDrive = (document.getElementById('global-search')?.value || '').toLowerCase();
+      const driveCandidates = state.drives.filter(d => !qDrive || d.name.toLowerCase().includes(qDrive));
+      const sel = document.getElementById('drive-select');
+      const extLink = document.getElementById('drive-ext-link');
+      const delBtn = document.getElementById('drive-del-btn');
+
+      if (state.drives.length) {
+        const listForSelect = driveCandidates.length ? driveCandidates : state.drives;
+        sel.style.display = 'block';
+        sel.innerHTML = listForSelect
+          .map(d => `<option value="${d.id}" ${d.id === state.activeDriveId ? 'selected' : ''}>${d.name}</option>`)
+          .join('');
+        if (!listForSelect.some(d => d.id === state.activeDriveId)) {
+          state.activeDriveId = listForSelect[0].id;
+          sel.value = state.activeDriveId;
+        }
+      } else {
+        sel.style.display = 'none';
+        sel.innerHTML = '';
+      }
 
       const activeDrive = state.drives.find(d => d.id === state.activeDriveId);
       const frame = document.getElementById('drive-frame');
@@ -1171,9 +1232,14 @@
         frame.style.display = 'block';
         empty.style.display = 'none';
         frame.src = `https://drive.google.com/embeddedfolderview?id=${activeDrive.folderId}#list`;
+        extLink.href = `https://drive.google.com/drive/folders/${activeDrive.folderId}`;
+        extLink.style.display = 'inline-block';
+        delBtn.style.display = 'inline-block';
       } else {
         frame.style.display = 'none';
         empty.style.display = 'block';
+        extLink.style.display = 'none';
+        delBtn.style.display = 'none';
       }
 
       renderHistoria();
