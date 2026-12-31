@@ -25,6 +25,8 @@
       --muted: #6F565D;
       --ok: #1E6B47;
       --ok-bg: #E6F4EC;
+      --ready: #0F4C81;
+      --ready-bg: #E3F0FB;
       --warn: #8A5300;
       --warn-bg: #FFF3DC;
       --bad: #8B1E2E;
@@ -113,6 +115,7 @@
 
     .form-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
     input, select, textarea { font-family: inherit; font-size: 14px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--text); outline: none; }
+    select.compact { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     input[type="color"] { padding: 3px; width: 46px; height: 38px; cursor: pointer; }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .grow { flex: 1; min-width: 160px; }
@@ -121,58 +124,27 @@
     .progress-bar { background: var(--accent); height: 100%; width: 0%; transition: width 0.25s ease; }
 
     .task-list { display: flex; flex-direction: column; gap: 8px; }
-    .task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; flex-wrap: wrap; }
     .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
     .task-left { display: flex; align-items: center; gap: 10px; }
     .task-left input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
 
-    .tag { font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-    .tag.ok { background: var(--ok-bg); color: var(--ok); }
-    .tag.warn { background: var(--warn-bg); color: var(--warn); }
-    .tag.bad { background: var(--bad-bg); color: var(--bad); }
+    .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; border: 1px solid transparent; }
+    .tag.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(30,107,71,0.22); }
+    .tag.ready { background: var(--ready-bg); color: var(--ready); border-color: rgba(15,76,129,0.25); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(138,83,0,0.22); }
+    .tag.bad { background: var(--bad-bg); color: var(--bad); border-color: rgba(139,30,46,0.22); }
     .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
+    .legend-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; color: var(--muted); align-items: center; }
+
     /* Annual Calendar */
-    .year-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .month-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: #fff;
-    }
-    .month-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--accent);
-      margin-bottom: 8px;
-      text-transform: capitalize;
-    }
-    .dow-row, .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      text-align: center;
-    }
+    .year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    .month-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; }
+    .month-title { font-weight: 700; font-size: 14px; color: var(--accent); margin-bottom: 8px; text-transform: capitalize; }
+    .dow-row, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
     .dow-row span { font-size: 10px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
-    .day-cell {
-      aspect-ratio: 1;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      background: #FAF6F7;
-      color: var(--text);
-    }
+    .day-cell { aspect-ratio: 1; border: 1px solid transparent; border-radius: 8px; font-size: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; background: #FAF6F7; color: var(--text); }
     .day-cell.empty { background: transparent; cursor: default; }
     .day-cell.today { border-color: var(--accent); font-weight: 700; }
     .day-cell.selected { outline: 2px solid var(--sidebar-bg); }
@@ -185,106 +157,30 @@
 
     /* Weekly Timetable Grid */
     .table-wrap { overflow-x: auto; }
-    .timetable-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .day-col {
-      background: #FAF6F7;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .day-col-head {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      text-align: center;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    .slot-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .timetable-grid { display: grid; grid-template-columns: repeat(5, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+    .day-col { background: #FAF6F7; border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-height: 180px; display: flex; flex-direction: column; gap: 8px; }
+    .day-col-head { font-size: 13px; font-weight: 700; color: var(--accent); text-align: center; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .slot-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
     .slot-time { font-weight: 700; color: var(--accent); }
     .slot-room { color: var(--muted); font-size: 11px; }
     .slot-empty { font-size: 11px; color: var(--muted); text-align: center; margin-top: 12px; opacity: 0.7; }
     .slot-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-    .slot-pill {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .slot-pill { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .slot-pill.req { background: var(--bad-bg); color: var(--bad); }
     .slot-pill.opt { background: var(--ok-bg); color: var(--ok); }
 
     /* Drive */
-    .drive-toolbar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .drive-toolbar select {
-      flex: 1;
-      min-width: 190px;
-    }
-    .drive-add-panel {
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      background: #FAF6F7;
-    }
+    .drive-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .drive-toolbar select { flex: 1; min-width: 190px; }
+    .drive-add-panel { border: 1px dashed var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #FAF6F7; }
     .drive-frame { width: 100%; height: 480px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
     .section { display: none; }
     .section.active { display: block; }
 
     /* Undo Toast */
-    .undo-toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--sidebar-bg);
-      color: #fff;
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-      z-index: 80;
-      font-size: 13px;
-    }
+    .undo-toast { position: fixed; bottom: 20px; right: 20px; background: var(--sidebar-bg); color: #fff; border-radius: 14px; padding: 12px 16px; display: none; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.28); z-index: 80; font-size: 13px; }
     .undo-toast.show { display: flex; }
-    .undo-btn {
-      background: var(--sidebar-active);
-      color: var(--sidebar-active-text);
-      border: 0;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 12px;
-    }
+    .undo-btn { background: var(--sidebar-active); color: var(--sidebar-active-text); border: 0; border-radius: 8px; padding: 6px 11px; font-weight: 700; cursor: pointer; font-size: 12px; }
 
     @media (max-width: 1020px) { .year-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 920px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
@@ -510,11 +406,40 @@
     <!-- HISTORIA ACADÉMICA -->
     <section class="section" id="sec-historia">
       <div class="stats-grid">
-        <div class="stat-card"><div class="num">11.11%</div><div class="lbl">Avance (SIU-Guaraní)</div></div>
-        <div class="stat-card"><div class="num">5</div><div class="lbl">Aprobadas en reporte</div></div>
-        <div class="stat-card"><div class="num">4.56</div><div class="lbl">Promedio c/ aplazos</div></div>
-        <div class="stat-card"><div class="num">6.40</div><div class="lbl">Promedio s/ aplazos</div></div>
+        <div class="stat-card"><div class="num" id="hist-avance">11.11%</div><div class="lbl">Avance (SIU-Guaraní)</div></div>
+        <div class="stat-card"><div class="num" id="hist-finales-num">0</div><div class="lbl">Finales aprobados</div></div>
+        <div class="stat-card"><div class="num" id="hist-prom-con">4.56</div><div class="lbl">Promedio c/ aplazos</div></div>
+        <div class="stat-card"><div class="num" id="hist-prom-sin">6.40</div><div class="lbl">Promedio s/ aplazos</div></div>
       </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Actualizar resumen del reporte</h3>
+          <button class="btn-soft" type="button" onclick="syncHistoriaToPlan()">↻ Sincronizar a Correlativas</button>
+        </div>
+        <div class="form-row">
+          <input type="text" id="hist-avance-inp" placeholder="Avance (ej: 11.11%)" style="width:140px;" />
+          <input type="text" id="hist-prom-con-inp" placeholder="Prom. c/ aplazos" style="width:150px;" />
+          <input type="text" id="hist-prom-sin-inp" placeholder="Prom. s/ aplazos" style="width:150px;" />
+          <button class="btn" type="button" onclick="saveHistoriaMeta()">Guardar resumen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Agregar o actualizar materia</h3></div>
+        <div class="form-row">
+          <input type="text" id="hist-code" placeholder="Código (ej: PSI020)" style="width:130px;" />
+          <input type="text" id="hist-name" class="grow" placeholder="Nombre de la materia" />
+          <select id="hist-status">
+            <option value="Final aprobado">Final aprobado</option>
+            <option value="Regularidad aprobada">Regularidad aprobada</option>
+            <option value="Pendiente / Reprobada">Pendiente / Reprobada</option>
+          </select>
+          <input type="text" id="hist-detail" class="grow" placeholder="Nota / fecha (ej: Final 7 - 12/2026)" />
+          <button class="btn" type="button" onclick="addOrUpdateHistoria()">+ Guardar</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-head">
           <h3>Historia Académica · Lic. en Psicología</h3>
@@ -548,8 +473,15 @@
             <button class="btn-soft" onclick="setCorrFilter('bloqueada')">Bloqueadas</button>
           </div>
         </div>
+        <div class="legend-row">
+          <span>Colores:</span>
+          <span class="tag ok">✓ Final aprobado</span>
+          <span class="tag ready">★ Final habilitado</span>
+          <span class="tag warn">➜ Habilitada p/ cursar</span>
+          <span class="tag bad">🔒 Bloqueada / Cursada</span>
+        </div>
         <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
-          Regla aplicada: <b>cursada con cursada</b> (regularidad/aprobada habilita cursar) y <b>final con final</b> (final aprobado habilita rendir final). Tocá el estado de cada materia para recalcular al instante.
+          Regla aplicada: <b>cursada con cursada</b> y <b>final con final</b>. Tocá <b>Cambiar</b> para rotar el estado o sincronizá desde <b>Historia Académica</b>.
         </p>
         <div class="task-list" id="corr-list"></div>
       </div>
@@ -605,6 +537,27 @@
 
   <script>
     const KEY = 'panel_psico_nahuel_v1';
+
+    const defaultHistoria = [
+      { id: 1, code: 'PSI042', name: 'Epistemología General', status: 'Final aprobado', detail: 'Nota: 4 (01/08/2023)' },
+      { id: 2, code: 'PSI053', name: 'Estrategias Cualitativas y Cuantitativas en Inv. Psicológica', status: 'Final aprobado', detail: 'Nota: 5 (20/08/2026)' },
+      { id: 3, code: 'PSI041', name: 'Filosofía del Hombre', status: 'Final aprobado', detail: 'Nota: 10 (11/03/2026)' },
+      { id: 4, code: 'PSI045', name: 'Introducción a la Investigación Psicológica', status: 'Final aprobado', detail: 'Nota: 6 (17/12/2024)' },
+      { id: 5, code: 'PSI001', name: 'Introducción a la Psicología', status: 'Final aprobado', detail: 'Nota: 7 (10/08/2026)' },
+      { id: 6, code: 'PSI047', name: 'Sociología', status: 'Final aprobado', detail: 'Nota: 4 (08/07/2024)' },
+      { id: 7, code: 'PSI044', name: 'Antropología', status: 'Regularidad aprobada', detail: 'Regularidad 8 (13/12/2026)' },
+      { id: 8, code: 'PSI013', name: 'Biología Humana', status: 'Regularidad aprobada', detail: 'Aprobado (12/12/2025)' },
+      { id: 9, code: 'PSI007', name: 'Grupos de Reflexión para el Aprendizaje de la Psicología I', status: 'Regularidad aprobada', detail: 'Aprobado (01/12/2026)' },
+      { id: 10, code: 'PSI043', name: 'Historia Social de la Psicología', status: 'Regularidad aprobada', detail: 'Aprobado (11/12/2023)' },
+      { id: 11, code: 'PSI048', name: 'Introducción a la Teoría Psicoanalítica', status: 'Regularidad aprobada', detail: 'Aprobado (13/07/2026)' },
+      { id: 12, code: 'PSI046', name: 'Sistemas Psicológicos Contemporáneos I', status: 'Regularidad aprobada', detail: 'Aprobado (14/07/2026)' },
+      { id: 13, code: 'PSI015', name: 'Desarrollos del Psicoanálisis', status: 'Pendiente / Reprobada', detail: 'Ausente regularidad (11/12/2026)' },
+      { id: 14, code: 'PSI020', name: 'Neuropsicología', status: 'Pendiente / Reprobada', detail: 'Reprobado 2 (11/12/2026)' },
+      { id: 15, code: 'PSI049', name: 'Núcleos Problemáticos I', status: 'Pendiente / Reprobada', detail: 'En curso (02/08/2026)' },
+      { id: 16, code: 'PSI050', name: 'Psicología del Desarrollo', status: 'Pendiente / Reprobada', detail: 'Reprobado (11/12/2026)' },
+      { id: 17, code: 'PSI051', name: 'Sistemas Psicológicos Contemporáneos II', status: 'Pendiente / Reprobada', detail: 'Reprobado (09/12/2026)' }
+    ];
+
     const defaultData = {
       tasks: [
         { id: 1, text: 'Organizar apuntes para habilitantes', tag: 'Habilitante', done: false },
@@ -622,7 +575,9 @@
       events: [],
       schedule: [],
       drives: [],
-      activeDriveId: null
+      activeDriveId: null,
+      historia: structuredClone(defaultHistoria),
+      historiaMeta: { avance: '11.11%', promCon: '4.56', promSin: '6.40' }
     };
 
     let state = loadState();
@@ -634,7 +589,13 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(KEY);
-        return raw ? { ...defaultData, ...JSON.parse(raw) } : structuredClone(defaultData);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          ...defaultData,
+          ...parsed,
+          historia: Array.isArray(parsed.historia) && parsed.historia.length ? parsed.historia : structuredClone(defaultHistoria),
+          historiaMeta: { ...defaultData.historiaMeta, ...(parsed.historiaMeta || {}) }
+        };
       } catch {
         return structuredClone(defaultData);
       }
@@ -663,7 +624,8 @@
         materia: state.materias,
         event: state.events,
         schedule: state.schedule,
-        drive: state.drives
+        drive: state.drives,
+        historia: state.historia
       };
       const arr = listMap[entry.type];
       if (arr) {
@@ -901,13 +863,8 @@
       document.getElementById('drive-add-panel').style.display = 'none';
       saveState();
     }
-    function selectDrive(id) {
-      state.activeDriveId = id || null;
-      saveState();
-    }
-    function deleteActiveDrive() {
-      if (state.activeDriveId) delDrive(state.activeDriveId);
-    }
+    function selectDrive(id) { state.activeDriveId = id || null; saveState(); }
+    function deleteActiveDrive() { if (state.activeDriveId) delDrive(state.activeDriveId); }
     function delDrive(id) {
       const idx = state.drives.findIndex(d => d.id === id);
       if (idx === -1) return;
@@ -930,8 +887,17 @@
       if (!file) return;
       const r = new FileReader();
       r.onload = () => {
-        try { state = { ...defaultData, ...JSON.parse(r.result) }; saveState(); alert('Datos importados.'); }
-        catch { alert('Archivo inválido.'); }
+        try {
+          const parsed = JSON.parse(r.result);
+          state = {
+            ...defaultData,
+            ...parsed,
+            historia: Array.isArray(parsed.historia) && parsed.historia.length ? parsed.historia : structuredClone(defaultHistoria),
+            historiaMeta: { ...defaultData.historiaMeta, ...(parsed.historiaMeta || {}) }
+          };
+          saveState();
+          alert('Datos importados.');
+        } catch { alert('Archivo inválido.'); }
       };
       r.readAsText(file);
     }
@@ -966,39 +932,119 @@
         : '<p style="font-size:13px;color:var(--muted);">No hay fechas para este filtro.</p>';
     }
 
-    const historiaData = [
-      { code: 'PSI042', name: 'Epistemología General', status: 'Final aprobado', detail: 'Nota: 4 (01/08/2023)' },
-      { code: 'PSI053', name: 'Estrategias Cualitativas y Cuantitativas en Inv. Psicológica', status: 'Final aprobado', detail: 'Nota: 5 (20/08/2026)' },
-      { code: 'PSI041', name: 'Filosofía del Hombre', status: 'Final aprobado', detail: 'Nota: 10 (11/03/2026)' },
-      { code: 'PSI045', name: 'Introducción a la Investigación Psicológica', status: 'Final aprobado', detail: 'Nota: 6 (17/12/2024)' },
-      { code: 'PSI001', name: 'Introducción a la Psicología', status: 'Final aprobado', detail: 'Nota: 7 (10/08/2026)' },
-      { code: 'PSI047', name: 'Sociología', status: 'Final aprobado', detail: 'Nota: 4 (08/07/2024)' },
-      { code: 'PSI044', name: 'Antropología', status: 'Regularidad aprobada', detail: 'Regularidad 8 (13/12/2026)' },
-      { code: 'PSI013', name: 'Biología Humana', status: 'Regularidad aprobada', detail: 'Aprobado (12/12/2025)' },
-      { code: 'PSI007', name: 'Grupos de Reflexión para el Aprendizaje de la Psicología I', status: 'Regularidad aprobada', detail: 'Aprobado (01/12/2026)' },
-      { code: 'PSI043', name: 'Historia Social de la Psicología', status: 'Regularidad aprobada', detail: 'Aprobado (11/12/2023)' },
-      { code: 'PSI048', name: 'Introducción a la Teoría Psicoanalítica', status: 'Regularidad aprobada', detail: 'Aprobado (13/07/2026)' },
-      { code: 'PSI046', name: 'Sistemas Psicológicos Contemporáneos I', status: 'Regularidad aprobada', detail: 'Aprobado (14/07/2026)' },
-      { code: 'PSI015', name: 'Desarrollos del Psicoanálisis', status: 'Pendiente / Reprobada', detail: 'Ausente regularidad (11/12/2026)' },
-      { code: 'PSI020', name: 'Neuropsicología', status: 'Pendiente / Reprobada', detail: 'Reprobado 2 (11/12/2026)' },
-      { code: 'PSI049', name: 'Núcleos Problemáticos I', status: 'Pendiente / Reprobada', detail: 'En curso (02/08/2026)' },
-      { code: 'PSI050', name: 'Psicología del Desarrollo', status: 'Pendiente / Reprobada', detail: 'Reprobado (11/12/2026)' },
-      { code: 'PSI051', name: 'Sistemas Psicológicos Contemporáneos II', status: 'Pendiente / Reprobada', detail: 'Reprobado (09/12/2026)' }
-    ];
+    // Historia Académica editable
     let histFilter = 'all';
     function setHistFilter(f) { histFilter = f; renderHistoria(); }
+
+    function saveHistoriaMeta() {
+      const av = document.getElementById('hist-avance-inp').value.trim();
+      const pc = document.getElementById('hist-prom-con-inp').value.trim();
+      const ps = document.getElementById('hist-prom-sin-inp').value.trim();
+      if (av) state.historiaMeta.avance = av;
+      if (pc) state.historiaMeta.promCon = pc;
+      if (ps) state.historiaMeta.promSin = ps;
+      saveState();
+    }
+
+    function addOrUpdateHistoria() {
+      const code = document.getElementById('hist-code').value.trim().toUpperCase();
+      const name = document.getElementById('hist-name').value.trim();
+      const status = document.getElementById('hist-status').value;
+      const detail = document.getElementById('hist-detail').value.trim();
+      if (!name) return;
+
+      const existing = state.historia.find(h => (code && h.code.toUpperCase() === code) || h.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.status = status;
+        if (code) existing.code = code;
+        if (detail) existing.detail = detail;
+      } else {
+        state.historia.unshift({ id: Date.now(), code: code || 'PSI', name, status, detail: detail || 'Actualizado manualmente' });
+      }
+      document.getElementById('hist-code').value = '';
+      document.getElementById('hist-name').value = '';
+      document.getElementById('hist-detail').value = '';
+      saveState();
+    }
+
+    function updateHistoriaStatus(id, status) {
+      const item = state.historia.find(h => h.id === id);
+      if (!item) return;
+      item.status = status;
+      saveState();
+    }
+
+    function editHistoriaDetail(id) {
+      const item = state.historia.find(h => h.id === id);
+      if (!item) return;
+      const next = prompt('Editar nota / detalle / fecha:', item.detail || '');
+      if (next === null) return;
+      item.detail = next.trim();
+      saveState();
+    }
+
+    function delHistoria(id) {
+      const idx = state.historia.findIndex(h => h.id === id);
+      if (idx === -1) return;
+      const [item] = state.historia.splice(idx, 1);
+      pushUndo('historia', item.name, item, idx);
+      saveState();
+    }
+
+    function syncHistoriaToPlan() {
+      if (!state.planStatus) state.planStatus = {};
+      state.historia.forEach(h => {
+        const digits = (h.code || '').replace(/\D+/g, '').slice(-3);
+        if (!digits) return;
+        if (h.status === 'Final aprobado') state.planStatus[digits] = 'final';
+        else if (h.status === 'Regularidad aprobada') state.planStatus[digits] = 'cursada';
+        else state.planStatus[digits] = 'pendiente';
+      });
+      saveState();
+      alert('Correlativas sincronizadas con tu Historia Académica.');
+    }
+
     function renderHistoria() {
       const el = document.getElementById('historia-list');
       if (!el) return;
+      const meta = state.historiaMeta || defaultData.historiaMeta;
+      document.getElementById('hist-avance').textContent = meta.avance;
+      document.getElementById('hist-prom-con').textContent = meta.promCon;
+      document.getElementById('hist-prom-sin').textContent = meta.promSin;
+      document.getElementById('hist-finales-num').textContent = state.historia.filter(h => h.status === 'Final aprobado').length;
+
+      const avInp = document.getElementById('hist-avance-inp');
+      const pcInp = document.getElementById('hist-prom-con-inp');
+      const psInp = document.getElementById('hist-prom-sin-inp');
+      if (avInp && document.activeElement !== avInp) avInp.value = meta.avance;
+      if (pcInp && document.activeElement !== pcInp) pcInp.value = meta.promCon;
+      if (psInp && document.activeElement !== psInp) psInp.value = meta.promSin;
+
       const q = (document.getElementById('global-search')?.value || '').toLowerCase();
-      const rows = historiaData.filter(item => {
+      const rows = state.historia.filter(item => {
         const okF = histFilter === 'all' || item.status === histFilter;
-        const okQ = !q || item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q) || item.status.toLowerCase().includes(q);
+        const okQ = !q || item.name.toLowerCase().includes(q) || (item.code || '').toLowerCase().includes(q) || item.status.toLowerCase().includes(q);
         return okF && okQ;
       });
       el.innerHTML = rows.map(r => {
         const cls = r.status === 'Final aprobado' ? 'ok' : (r.status === 'Regularidad aprobada' ? 'warn' : 'bad');
-        return `<div class="task-item"><div><b>${r.name}</b> <small style="color:var(--muted);">(${r.code})</small><br><small style="color:var(--muted);">${r.detail}</small></div><span class="tag ${cls}">${r.status}</span></div>`;
+        return `
+          <div class="task-item">
+            <div>
+              <b>${r.name}</b> <small style="color:var(--muted);">(${r.code || '—'})</small><br>
+              <small style="color:var(--muted);">${r.detail || ''}</small>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="tag ${cls}">${r.status}</span>
+              <select class="compact" onchange="updateHistoriaStatus(${r.id}, this.value)">
+                <option value="Final aprobado" ${r.status === 'Final aprobado' ? 'selected' : ''}>Final aprobado</option>
+                <option value="Regularidad aprobada" ${r.status === 'Regularidad aprobada' ? 'selected' : ''}>Regularidad aprobada</option>
+                <option value="Pendiente / Reprobada" ${r.status === 'Pendiente / Reprobada' ? 'selected' : ''}>Pendiente / Reprobada</option>
+              </select>
+              <button class="btn-soft" onclick="editHistoriaDetail(${r.id})">Editar</button>
+              <button class="btn-danger" onclick="delHistoria(${r.id})">✕</button>
+            </div>
+          </div>`;
       }).join('');
     }
 
@@ -1112,10 +1158,10 @@
 
       list.innerHTML = filtered.map(m => {
         const badge = m.st === 'final'
-          ? '<span class="tag ok">Final aprobado</span>'
+          ? '<span class="tag ok">✓ Final aprobado</span>'
           : (m.canFinal
-            ? '<span class="tag ok">Final habilitado</span>'
-            : (m.canCursar ? '<span class="tag warn">Habilitada p/ cursar</span>' : '<span class="tag bad">Bloqueada / Cursada</span>'));
+            ? '<span class="tag ready">★ Final habilitado</span>'
+            : (m.canCursar ? '<span class="tag warn">➜ Habilitada p/ cursar</span>' : '<span class="tag bad">🔒 Bloqueada / Cursada</span>'));
 
         const corrTxt = m.corr.length ? `Correlativas: ${m.corr.join(', ')}` : 'Sin correlativas';
         const missTxt = m.st === 'pendiente' && m.missingCursada.length
