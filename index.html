@@ -138,6 +138,17 @@
 
     .legend-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; color: var(--muted); align-items: center; }
 
+    /* Auto summary strip in Historia */
+    .auto-strip {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px;
+      background: #FAF6F7; border: 1px solid var(--border); margin-bottom: 12px; font-size: 12px; color: var(--muted);
+    }
+    .auto-strip b { color: var(--accent); }
+
+    /* Blocker details in Correlativas */
+    .blocker-note { font-size: 12px; color: var(--bad); margin-top: 4px; display: block; }
+    .blocker-note.final-warn { color: var(--ready); }
+
     /* Annual Calendar */
     .year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
     .month-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; }
@@ -159,6 +170,7 @@
     .table-wrap { overflow-x: auto; }
     .timetable-grid { display: grid; grid-template-columns: repeat(5, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
     .day-col { background: #FAF6F7; border: 1px solid var(--border); border-radius: 12px; padding: 10px; min-height: 180px; display: flex; flex-direction: column; gap: 8px; }
+    .day-col.today-col { border-color: var(--accent); background: #F5EBEF; }
     .day-col-head { font-size: 13px; font-weight: 700; color: var(--accent); text-align: center; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
     .slot-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 8px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
     .slot-time { font-weight: 700; color: var(--accent); }
@@ -412,6 +424,8 @@
         <div class="stat-card"><div class="num" id="hist-prom-sin">6.40</div><div class="lbl">Promedio s/ aplazos</div></div>
       </div>
 
+      <div class="auto-strip" id="hist-auto-strip">Calculando resumen del plan…</div>
+
       <div class="card">
         <div class="card-head">
           <h3>Actualizar resumen del reporte</h3>
@@ -432,6 +446,7 @@
           <input type="text" id="hist-name" class="grow" placeholder="Nombre de la materia" />
           <select id="hist-status">
             <option value="Final aprobado">Final aprobado</option>
+            <option value="Promocionada">Promocionada</option>
             <option value="Regularidad aprobada">Regularidad aprobada</option>
             <option value="Pendiente / Reprobada">Pendiente / Reprobada</option>
           </select>
@@ -446,6 +461,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn-soft" onclick="setHistFilter('all')">Todas</button>
             <button class="btn-soft" onclick="setHistFilter('Final aprobado')">Finales aprobados</button>
+            <button class="btn-soft" onclick="setHistFilter('Promocionada')">Promocionadas</button>
             <button class="btn-soft" onclick="setHistFilter('Regularidad aprobada')">Regularidades</button>
             <button class="btn-soft" onclick="setHistFilter('Pendiente / Reprobada')">Pendientes / Reprobadas</button>
           </div>
@@ -460,7 +476,7 @@
         <div class="stat-card"><div class="num" id="corr-cursar-count">0</div><div class="lbl">Habilitadas p/ cursar</div></div>
         <div class="stat-card"><div class="num" id="corr-final-count">0</div><div class="lbl">Finales habilitados</div></div>
         <div class="stat-card"><div class="num" id="corr-bloqueadas-count">0</div><div class="lbl">Pendientes / bloqueadas</div></div>
-        <div class="stat-card"><div class="num" id="corr-aprob-count">0</div><div class="lbl">Finales aprobados</div></div>
+        <div class="stat-card"><div class="num" id="corr-aprob-count">0</div><div class="lbl">Finales / Promociones</div></div>
       </div>
 
       <div class="card">
@@ -545,17 +561,17 @@
       { id: 4, code: 'PSI045', name: 'Introducción a la Investigación Psicológica', status: 'Final aprobado', detail: 'Nota: 6 (17/12/2024)' },
       { id: 5, code: 'PSI001', name: 'Introducción a la Psicología', status: 'Final aprobado', detail: 'Nota: 7 (10/08/2026)' },
       { id: 6, code: 'PSI047', name: 'Sociología', status: 'Final aprobado', detail: 'Nota: 4 (08/07/2024)' },
-      { id: 7, code: 'PSI044', name: 'Antropología', status: 'Regularidad aprobada', detail: 'Regularidad 8 (13/12/2026)' },
+      { id: 7, code: 'PSI044', name: 'Antropología', status: 'Promocionada', detail: 'Parcial 8 · Promocionada (13/12/2026)' },
       { id: 8, code: 'PSI013', name: 'Biología Humana', status: 'Regularidad aprobada', detail: 'Aprobado (12/12/2025)' },
-      { id: 9, code: 'PSI007', name: 'Grupos de Reflexión para el Aprendizaje de la Psicología I', status: 'Regularidad aprobada', detail: 'Aprobado (01/12/2026)' },
+      { id: 9, code: 'PSI007', name: 'Grupos de Reflexión para el Aprendizaje de la Psicología I', status: 'Promocionada', detail: 'Aprobado (01/12/2026)' },
       { id: 10, code: 'PSI043', name: 'Historia Social de la Psicología', status: 'Regularidad aprobada', detail: 'Aprobado (11/12/2023)' },
       { id: 11, code: 'PSI048', name: 'Introducción a la Teoría Psicoanalítica', status: 'Regularidad aprobada', detail: 'Aprobado (13/07/2026)' },
       { id: 12, code: 'PSI046', name: 'Sistemas Psicológicos Contemporáneos I', status: 'Regularidad aprobada', detail: 'Aprobado (14/07/2026)' },
       { id: 13, code: 'PSI015', name: 'Desarrollos del Psicoanálisis', status: 'Pendiente / Reprobada', detail: 'Ausente regularidad (11/12/2026)' },
       { id: 14, code: 'PSI020', name: 'Neuropsicología', status: 'Pendiente / Reprobada', detail: 'Reprobado 2 (11/12/2026)' },
       { id: 15, code: 'PSI049', name: 'Núcleos Problemáticos I', status: 'Pendiente / Reprobada', detail: 'En curso (02/08/2026)' },
-      { id: 16, code: 'PSI050', name: 'Psicología del Desarrollo', status: 'Pendiente / Reprobada', detail: 'Reprobado (11/12/2026)' },
-      { id: 17, code: 'PSI051', name: 'Sistemas Psicológicos Contemporáneos II', status: 'Pendiente / Reprobada', detail: 'Reprobado (09/12/2026)' }
+      { id: 16, code: 'PSI050', name: 'Psicología del Desarrollo', status: 'Regularidad aprobada', detail: 'Cursada aprobada · Final pendiente (12/2026)' },
+      { id: 17, code: 'PSI051', name: 'Sistemas Psicológicos Contemporáneos II', status: 'Regularidad aprobada', detail: 'Cursada aprobada · Final pendiente (12/2026)' }
     ];
 
     const defaultData = {
@@ -932,7 +948,7 @@
         : '<p style="font-size:13px;color:var(--muted);">No hay fechas para este filtro.</p>';
     }
 
-    // Historia Académica editable
+    // Historia Académica editable + desglose automático (Bloque 1)
     let histFilter = 'all';
     function setHistFilter(f) { histFilter = f; renderHistoria(); }
 
@@ -996,22 +1012,35 @@
       state.historia.forEach(h => {
         const digits = (h.code || '').replace(/\D+/g, '').slice(-3);
         if (!digits) return;
-        if (h.status === 'Final aprobado') state.planStatus[digits] = 'final';
+        if (h.status === 'Final aprobado' || h.status === 'Promocionada') state.planStatus[digits] = 'final';
         else if (h.status === 'Regularidad aprobada') state.planStatus[digits] = 'cursada';
         else state.planStatus[digits] = 'pendiente';
       });
       saveState();
-      alert('Correlativas sincronizadas con tu Historia Académica.');
+      alert('Correlativas sincronizadas con tu Historia Académica (incluye promociones).');
     }
 
     function renderHistoria() {
       const el = document.getElementById('historia-list');
       if (!el) return;
       const meta = state.historiaMeta || defaultData.historiaMeta;
+
+      const finalesCount = state.historia.filter(h => h.status === 'Final aprobado').length;
+      const promoCount = state.historia.filter(h => h.status === 'Promocionada').length;
+      const regCount = state.historia.filter(h => h.status === 'Regularidad aprobada').length;
+      const pendCount = state.historia.filter(h => h.status === 'Pendiente / Reprobada').length;
+      const planTotal = planEstudios.length;
+      const planPct = Math.round(((finalesCount + promoCount) / planTotal) * 1000) / 10;
+
       document.getElementById('hist-avance').textContent = meta.avance;
       document.getElementById('hist-prom-con').textContent = meta.promCon;
       document.getElementById('hist-prom-sin').textContent = meta.promSin;
-      document.getElementById('hist-finales-num').textContent = state.historia.filter(h => h.status === 'Final aprobado').length;
+      document.getElementById('hist-finales-num').textContent = finalesCount + promoCount;
+
+      const strip = document.getElementById('hist-auto-strip');
+      if (strip) {
+        strip.innerHTML = `<span><b>Cálculo del plan (${planTotal} materias):</b> ${planPct}% cerrado</span> · <span><b>${finalesCount}</b> finales</span> · <span><b>${promoCount}</b> promociones</span> · <span><b>${regCount}</b> regularidades</span> · <span><b>${pendCount}</b> pendientes/reprobadas</span>`;
+      }
 
       const avInp = document.getElementById('hist-avance-inp');
       const pcInp = document.getElementById('hist-prom-con-inp');
@@ -1027,7 +1056,7 @@
         return okF && okQ;
       });
       el.innerHTML = rows.map(r => {
-        const cls = r.status === 'Final aprobado' ? 'ok' : (r.status === 'Regularidad aprobada' ? 'warn' : 'bad');
+        const cls = r.status === 'Final aprobado' ? 'ok' : (r.status === 'Promocionada' ? 'ready' : (r.status === 'Regularidad aprobada' ? 'warn' : 'bad'));
         return `
           <div class="task-item">
             <div>
@@ -1038,6 +1067,7 @@
               <span class="tag ${cls}">${r.status}</span>
               <select class="compact" onchange="updateHistoriaStatus(${r.id}, this.value)">
                 <option value="Final aprobado" ${r.status === 'Final aprobado' ? 'selected' : ''}>Final aprobado</option>
+                <option value="Promocionada" ${r.status === 'Promocionada' ? 'selected' : ''}>Promocionada</option>
                 <option value="Regularidad aprobada" ${r.status === 'Regularidad aprobada' ? 'selected' : ''}>Regularidad aprobada</option>
                 <option value="Pendiente / Reprobada" ${r.status === 'Pendiente / Reprobada' ? 'selected' : ''}>Pendiente / Reprobada</option>
               </select>
@@ -1095,8 +1125,8 @@
 
     const initialStatusByCode = {
       '042': 'final', '053': 'final', '041': 'final', '045': 'final', '001': 'final', '047': 'final',
-      '044': 'cursada', '013': 'cursada', '007': 'cursada', '043': 'cursada', '048': 'cursada', '046': 'cursada',
-      '015': 'pendiente', '020': 'pendiente', '049': 'pendiente', '050': 'pendiente', '051': 'pendiente'
+      '044': 'final', '013': 'cursada', '007': 'final', '043': 'cursada', '048': 'cursada', '046': 'cursada',
+      '015': 'pendiente', '020': 'pendiente', '049': 'pendiente', '050': 'cursada', '051': 'cursada'
     };
 
     if (!state.planStatus) state.planStatus = { ...initialStatusByCode };
@@ -1107,6 +1137,11 @@
       const cur = state.planStatus[code] || 'pendiente';
       state.planStatus[code] = order[(order.indexOf(cur) + 1) % order.length];
       saveState();
+    }
+
+    function nameByCode(code) {
+      const found = planEstudios.find(x => x.code === code);
+      return found ? `${found.name} (${code})` : code;
     }
 
     function renderCorrelativas() {
@@ -1164,16 +1199,19 @@
             : (m.canCursar ? '<span class="tag warn">➜ Habilitada p/ cursar</span>' : '<span class="tag bad">🔒 Bloqueada / Cursada</span>'));
 
         const corrTxt = m.corr.length ? `Correlativas: ${m.corr.join(', ')}` : 'Sin correlativas';
-        const missTxt = m.st === 'pendiente' && m.missingCursada.length
-          ? ` · Falta cursar: ${m.missingCursada.join(', ')}`
-          : (m.st === 'cursada' && m.missingFinal.length ? ` · Falta final: ${m.missingFinal.join(', ')}` : '');
+        let blockerHtml = '';
+        if (m.st === 'pendiente' && m.missingCursada.length) {
+          blockerHtml = `<span class="blocker-note">Te traba cursar: ${m.missingCursada.map(nameByCode).join(' · ')}</span>`;
+        } else if (m.st === 'cursada' && m.missingFinal.length) {
+          blockerHtml = `<span class="blocker-note final-warn">Te traba el final: ${m.missingFinal.map(nameByCode).join(' · ')}</span>`;
+        }
         const unlockTxt = m.unlocks.length ? `<br><small style="color:var(--accent);">Desbloquea: ${m.unlocks.slice(0, 4).join(' · ')}${m.unlocks.length > 4 ? '…' : ''}</small>` : '';
 
         return `
           <div class="task-item">
             <div>
               <b>${m.name}</b> <small style="color:var(--muted);">(${m.code})</small><br>
-              <small style="color:var(--muted);">${corrTxt}${missTxt}</small>${unlockTxt}
+              <small style="color:var(--muted);">${corrTxt}</small>${blockerHtml}${unlockTxt}
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
               ${badge}
