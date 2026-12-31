@@ -183,10 +183,57 @@
     .materia-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .materia-meta { font-size: 12px; color: var(--muted); }
 
+    /* Weekly Timetable Grid */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
-    th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .timetable-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .day-col {
+      background: #FAF6F7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .day-col-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .slot-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slot-time { font-weight: 700; color: var(--accent); }
+    .slot-room { color: var(--muted); font-size: 11px; }
+    .slot-empty { font-size: 11px; color: var(--muted); text-align: center; margin-top: 12px; opacity: 0.7; }
+    .slot-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .slot-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .slot-pill.req { background: var(--bad-bg); color: var(--bad); }
+    .slot-pill.opt { background: var(--ok-bg); color: var(--ok); }
 
     .drive-frame { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
     .section { display: none; }
@@ -273,6 +320,7 @@
       </div>
       <div class="topbar-right">
         <input type="search" id="global-search" placeholder="Buscar tareas, materias, fechas..." oninput="renderAll()" style="padding:6px 12px;font-size:13px;width:210px;" />
+        <button class="btn-soft" id="undo-top-btn" onclick="undoDelete()" style="display:none;">↶ Deshacer</button>
         <div class="pill" id="clock">--:--:--</div>
       </div>
     </header>
@@ -415,16 +463,23 @@
             <option value="Jueves">Jueves</option>
             <option value="Viernes">Viernes</option>
           </select>
-          <input type="text" id="sc-time" placeholder="Ej: 14:00 - 16:00" />
+          <input type="time" id="sc-start" title="Hora de inicio" />
+          <input type="time" id="sc-end" title="Hora de fin" />
           <input type="text" id="sc-mat" class="grow" placeholder="Materia / Comisión" />
+          <select id="sc-kind" onchange="toggleTheoReq()">
+            <option value="Práctico">Práctico</option>
+            <option value="Teórico">Teórico</option>
+          </select>
+          <select id="sc-theo-req" style="display:none;" title="Asistencia del teórico">
+            <option value="Obligatorio">Obligatorio</option>
+            <option value="No obligatorio">No obligatorio</option>
+          </select>
           <input type="text" id="sc-room" placeholder="Aula / Edificio" />
+          <input type="color" id="sc-color" value="#6E1C2F" title="Color de la materia" />
           <button class="btn" onclick="addSchedule()">+ Agregar</button>
         </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Día</th><th>Horario</th><th>Materia</th><th>Aula</th><th></th></tr></thead>
-            <tbody id="schedule-body"></tbody>
-          </table>
+          <div class="timetable-grid" id="timetable-grid"></div>
         </div>
       </div>
     </section>
@@ -531,6 +586,7 @@
       undoStack.push({ type, label, item, index });
       document.getElementById('undo-msg').textContent = `Eliminaste "${label}"`;
       document.getElementById('undo-toast').classList.add('show');
+      document.getElementById('undo-top-btn').style.display = 'inline-block';
       clearTimeout(undoTimer);
       undoTimer = setTimeout(() => {
         document.getElementById('undo-toast').classList.remove('show');
@@ -554,7 +610,10 @@
         if (entry.type === 'drive') state.activeDriveId = entry.item.id;
         saveState();
       }
-      if (!undoStack.length) document.getElementById('undo-toast').classList.remove('show');
+      if (!undoStack.length) {
+        document.getElementById('undo-toast').classList.remove('show');
+        document.getElementById('undo-top-btn').style.display = 'none';
+      }
     }
 
     document.addEventListener('keydown', (e) => {
@@ -688,13 +747,32 @@
       selectDay(iso);
     }
 
-    // Schedule
+    // Schedule / Timetable
+    function toggleTheoReq() {
+      const kind = document.getElementById('sc-kind').value;
+      document.getElementById('sc-theo-req').style.display = kind === 'Teórico' ? 'inline-block' : 'none';
+    }
     function addSchedule() {
-      const time = document.getElementById('sc-time').value.trim();
+      const start = document.getElementById('sc-start').value;
+      const end = document.getElementById('sc-end').value;
       const mat = document.getElementById('sc-mat').value.trim();
-      if (!time || !mat) return;
-      state.schedule.push({ id: Date.now(), day: document.getElementById('sc-day').value, time, mat, room: document.getElementById('sc-room').value.trim() });
-      document.getElementById('sc-time').value = '';
+      const kind = document.getElementById('sc-kind').value;
+      const theoReq = kind === 'Teórico' ? document.getElementById('sc-theo-req').value : '';
+      if (!start || !end || !mat) return;
+      state.schedule.push({
+        id: Date.now(),
+        day: document.getElementById('sc-day').value,
+        start,
+        end,
+        time: `${start} - ${end}`,
+        mat,
+        kind,
+        theoReq,
+        room: document.getElementById('sc-room').value.trim(),
+        color: document.getElementById('sc-color').value || '#6E1C2F'
+      });
+      document.getElementById('sc-start').value = '';
+      document.getElementById('sc-end').value = '';
       document.getElementById('sc-mat').value = '';
       document.getElementById('sc-room').value = '';
       saveState();
@@ -705,6 +783,38 @@
       const [item] = state.schedule.splice(idx, 1);
       pushUndo('schedule', item.mat, item, idx);
       saveState();
+    }
+    function renderTimetable() {
+      const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+      const grid = document.getElementById('timetable-grid');
+      if (!grid) return;
+
+      grid.innerHTML = days.map(day => {
+        const items = state.schedule
+          .filter(s => s.day === day)
+          .sort((a, b) => (a.start || a.time || '').localeCompare(b.start || b.time || ''));
+
+        const cards = items.length
+          ? items.map(s => {
+            const reqBadge = s.kind === 'Teórico' && s.theoReq
+              ? `<span class="slot-pill ${s.theoReq === 'Obligatorio' ? 'req' : 'opt'}">${s.theoReq}</span>`
+              : '';
+            const kindBadge = s.kind ? `<span class="slot-pill">${s.kind}</span>` : '';
+            return `
+              <div class="slot-card" style="border-left-color:${s.color || '#6E1C2F'}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="slot-time">${s.start && s.end ? `${s.start} – ${s.end}` : s.time}</span>
+                  <button class="btn-danger" onclick="delSchedule(${s.id})" style="font-size:11px;">✕</button>
+                </div>
+                <b>${s.mat}</b>
+                ${(kindBadge || reqBadge) ? `<div class="slot-badges">${kindBadge}${reqBadge}</div>` : ''}
+                ${s.room ? `<span class="slot-room">📍 ${s.room}</span>` : ''}
+              </div>`;
+          }).join('')
+          : '<div class="slot-empty">Libre</div>';
+
+        return `<div class="day-col"><div class="day-col-head">${day}</div>${cards}</div>`;
+      }).join('');
     }
 
     // Drive
@@ -863,10 +973,7 @@
           ${m.note ? `<div class="materia-meta">${m.note}</div>` : ''}
         </div>`).join('');
 
-      document.getElementById('schedule-body').innerHTML = state.schedule.length
-        ? state.schedule.map(s => `
-          <tr><td>${s.day}</td><td>${s.time}</td><td><b>${s.mat}</b></td><td>${s.room || '—'}</td><td><button class="btn-danger" onclick="delSchedule(${s.id})">✕</button></td></tr>`).join('')
-        : '<tr><td colspan="5" style="color:var(--muted);">Sin horarios cargados aún.</td></tr>';
+      renderTimetable();
 
       document.getElementById('drive-tabs').innerHTML = state.drives.map(d => `
         <div style="display:inline-flex;align-items:center;gap:4px;">
