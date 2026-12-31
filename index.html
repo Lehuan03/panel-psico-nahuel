@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Psico Nahuel</title>
+  <meta name="theme-color" content="#3B0D18" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sidebar-bg: #3B0D18;
+      --sidebar-hover: #521423;
+      --sidebar-active: #FAF2F4;
+      --sidebar-active-text: #3B0D18;
+      --sidebar-text: #F2DFE3;
+      --accent: #6E1C2F;
+      --accent-soft: #F3E2E6;
+      --bg: #F8F4F5;
+      --card: #FFFFFF;
+      --border: #E8DCE0;
+      --text: #261419;
+      --muted: #6F565D;
+      --ok: #1E6B47;
+      --ok-bg: #E6F4EC;
+      --warn: #8A5300;
+      --warn-bg: #FFF3DC;
+      --bad: #8B1E2E;
+      --bad-bg: #FCE8EC;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(59, 13, 24, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .brand {
+      padding: 0 8px;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 4px;
+    }
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .brand span {
+      display: block;
+      font-size: 12px;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+      padding: 6px 10px;
+    }
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--sidebar-text);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { background: var(--sidebar-hover); }
+    .nav-btn.active {
+      background: var(--sidebar-active);
+      color: var(--sidebar-active-text);
+      font-weight: 600;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-link {
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quick-link:hover { background: rgba(255,255,255,0.16); }
+
+    /* Mobile topbar */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 30;
+    }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      margin-left: 260px;
+      padding: 24px 28px 60px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .crumb { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    /* Banner */
+    .hero {
+      background: linear-gradient(135deg, #4B1120 0%, #6E1C2F 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(59, 13, 24, 0.16);
+    }
+    .hero small { opacity: 0.8; font-size: 13px; display: block; margin-bottom: 6px; }
+    .hero h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 6px; }
+    .hero p { opacity: 0.9; font-size: 14px; }
+    .hero-badge {
+      background: rgba(255,255,255,0.16);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-card .lbl { font-size: 13px; color: var(--muted); }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--sidebar-bg); }
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--bad);
+      border: 0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .grow { flex: 1; min-width: 160px; }
+
+    /* Progress bar */
+    .progress-wrap {
+      background: var(--accent-soft);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .progress-bar {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Lists */
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-left { display: flex; align-items: center; gap: 10px; }
+    .task-left input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tag.ok { background: var(--ok-bg); color: var(--ok); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn); }
+    .tag.bad { background: var(--bad-bg); color: var(--bad); }
+
+    /* Materias Grid */
+    .materias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .materia-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .materia-card h4 { font-size: 16px; color: var(--text); }
+    .materia-meta { font-size: 12px; color: var(--muted); }
+
+    /* Schedule Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    /* Drive embed */
+    .drive-frame {
+      width: 100%;
+      height: 460px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    @media (max-width: 920px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .main { margin-left: 0; padding: 16px 14px 48px; }
+      .hero h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <small>UNMDP · Psicología</small>
+      <h1>Panel Psico Nahuel</h1>
+      <span>Todo en un solo lugar</span>
+    </div>
+
+    <nav class="nav-group">
+      <div class="nav-label">Principal</div>
+      <button class="nav-btn active" data-sec="hoy" onclick="showSection('hoy', this)">✦ Mi día</button>
+      <button class="nav-btn" data-sec="materias" onclick="showSection('materias', this)">📚 Materias</button>
+      <button class="nav-btn" data-sec="fechas" onclick="showSection('fechas', this)">📅 Fechas y exámenes</button>
+      <button class="nav-btn" data-sec="horarios" onclick="showSection('horarios', this)">🕒 Horarios</button>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Material</div>
+      <button class="nav-btn" data-sec="drive" onclick="showSection('drive', this)">📂 Apuntes (Drive)</button>
+      <button class="nav-btn" data-sec="datos" onclick="showSection('datos', this)">💾 Respaldo y datos</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="quick-link" href="https://psicologia.campus.mdp.edu.ar/" target="_blank">Psico Campus <span>↗</span></a>
+      <a class="quick-link" href="https://autogestion.mdp.edu.ar/" target="_blank">SIU-Guaraní <span>↗</span></a>
+      <a class="quick-link" href="https://notebooklm.google.com/" target="_blank">NotebookLM <span>↗</span></a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleMenu(true)">☰</button>
+        <div class="crumb" id="crumb">PRINCIPAL / Mi día</div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill" id="clock">--:--:--</div>
+      </div>
+    </header>
+
+    <!-- MI DÍA -->
+    <section class="section active" id="sec-hoy">
+      <div class="hero">
+        <div>
+          <small id="today-date">Cargando fecha...</small>
+          <h2>¡Hola, Nahuel!</h2>
+          <p>Un paso a la vez. Organizá tus lecturas, horarios y próximos exámenes.</p>
+        </div>
+        <div class="hero-badge" id="study-badge">Objetivo diario: 0 / 3 hs</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="stat-pending">0</div>
+          <div class="lbl">Pendientes de hoy</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-done">0</div>
+          <div class="lbl">Completadas hoy</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-materias">0</div>
+          <div class="lbl">Materias cargadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-next">—</div>
+          <div class="lbl" id="stat-next-lbl">Días para próximo examen</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>Mi planificador</h3>
+            <span class="tag" id="progress-txt">0%</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+          <div class="form-row">
+            <input type="text" id="task-input" class="grow" placeholder="Ej: Leer unidad 2 de Neuropsicología..." />
+            <select id="task-tag">
+              <option value="Estudio">Estudio</option>
+              <option value="Habilitante">Habilitante</option>
+              <option value="Cursada">Cursada</option>
+              <option value="Trámite">Trámite</option>
+            </select>
+            <button class="btn" onclick="addTask()">+ Sumar</button>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Horas de estudio hoy</h3>
+            <button class="btn-soft" onclick="resetStudy()">Reiniciar</button>
+          </div>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+            Registrá tus bloques diarios (meta: 3 hs).
+          </p>
+          <div class="form-row">
+            <button class="btn-soft" onclick="addStudy(0.5)">+30 min</button>
+            <button class="btn-soft" onclick="addStudy(1)">+1 hora</button>
+            <button class="btn" onclick="addStudy(1.5)">+1 h 30 m</button>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="study-bar"></div></div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:18px;" id="study-detail">0 hs de 3 hs</div>
+
+          <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:10px;">Próximas fechas</h3>
+          <div class="task-list" id="upcoming-mini"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIAS -->
+    <section class="section" id="sec-materias">
+      <div class="card">
+        <div class="card-head">
+          <h3>Agregar materia</h3>
+        </div>
+        <div class="form-row">
+          <input type="text" id="mat-name" class="grow" placeholder="Nombre de la materia" />
+          <select id="mat-status">
+            <option value="Cursando">Cursando</option>
+            <option value="Habilitante pendiente">Habilitante pendiente</option>
+            <option value="Cursada aprobada">Cursada aprobada</option>
+            <option value="Promocionada">Promocionada</option>
+          </select>
+          <input type="text" id="mat-note" placeholder="Nota / detalle (opcional)" />
+          <button class="btn" onclick="addMateria()">+ Agregar</button>
+        </div>
+      </div>
+      <div class="materias-grid" id="materias-grid"></div>
+    </section>
+
+    <!-- FECHAS -->
+    <section class="section" id="sec-fechas">
+      <div class="card">
+        <div class="card-head"><h3>Fechas, parciales y finales</h3></div>
+        <div class="form-row">
+          <input type="text" id="ev-title" class="grow" placeholder="Ej: Habilitante Neuropsicología" />
+          <input type="date" id="ev-date" />
+          <select id="ev-type">
+            <option value="Habilitante">Habilitante</option>
+            <option value="Final">Final</option>
+            <option value="Parcial">Parcial</option>
+            <option value="Entrega">Entrega</option>
+          </select>
+          <button class="btn" onclick="addEvent()">+ Guardar fecha</button>
+        </div>
+        <div class="task-list" id="events-list"></div>
+      </div>
+    </section>
+
+    <!-- HORARIOS -->
+    <section class="section" id="sec-horarios">
+      <div class="card">
+        <div class="card-head"><h3>Horarios de cursada</h3></div>
+        <div class="form-row">
+          <select id="sc-day">
+            <option value="Lunes">Lunes</option>
+            <option value="Martes">Martes</option>
+            <option value="Miércoles">Miércoles</option>
+            <option value="Jueves">Jueves</option>
+            <option value="Viernes">Viernes</option>
+          </select>
+          <input type="text" id="sc-time" placeholder="Ej: 14:00 - 16:00" />
+          <input type="text" id="sc-mat" class="grow" placeholder="Materia / Comisión" />
+          <input type="text" id="sc-room" placeholder="Aula / Edificio" />
+          <button class="btn" onclick="addSchedule()">+ Agregar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Día</th><th>Horario</th><th>Materia</th><th>Aula</th><th></th></tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRIVE -->
+    <section class="section" id="sec-drive">
+      <div class="card">
+        <div class="card-head"><h3>Mis carpetas de Google Drive</h3></div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+          Pegá el link de cualquier carpeta de Drive (con permiso <b>"Cualquier persona con el enlace puede ver"</b>) y la ves directo acá adentro sin subir nada.
+        </p>
+        <div class="form-row">
+          <input type="text" id="drive-name" placeholder="Nombre (ej: Apuntes Neuro)" />
+          <input type="text" id="drive-url" class="grow" placeholder="Link o ID de la carpeta de Google Drive" />
+          <button class="btn" onclick="addDrive()">+ Guardar carpeta</button>
+        </div>
+        <div class="form-row" id="drive-tabs"></div>
+        <iframe id="drive-frame" class="drive-frame" src="" title="Vista previa de Drive" style="display:none;"></iframe>
+        <p id="drive-empty" style="font-size:13px; color:var(--muted);">Todavía no seleccionaste ninguna carpeta.</p>
+      </div>
+    </section>
+
+    <!-- DATOS -->
+    <section class="section" id="sec-datos">
+      <div class="card">
+        <div class="card-head"><h3>Respaldo de datos (Exportar / Importar)</h3></div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          Todo lo que cargás se guarda automáticamente en este dispositivo. Si querés pasarlo entre la compu y el celu (o guardar una copia), usá estos botones.
+        </p>
+        <div class="form-row">
+          <button class="btn" onclick="exportData()">⬇ Descargar copia (.json)</button>
+          <label class="btn-soft" style="cursor:pointer;">
+            ⬆ Importar copia (.json)
+            <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = 'panel_psico_nahuel_v1';
+    const defaultData = {
+      tasks: [
+        { id: 1, text: 'Organizar apuntes para habilitantes', tag: 'Habilitante', done: false },
+        { id: 2, text: 'Revisar horarios del 1er cuatrimestre 2027', tag: 'Cursada', done: false }
+      ],
+      studyHours: 0,
+      materias: [
+        { id: 1, name: 'Antropología', status: 'Promocionada', note: 'Parcial aprobado con 8' },
+        { id: 2, name: 'G.R.A.P. II', status: 'Promocionada', note: '' },
+        { id: 3, name: 'Psicología del Desarrollo', status: 'Cursada aprobada', note: 'Final pendiente' },
+        { id: 4, name: 'Sistemas II', status: 'Cursada aprobada', note: 'Preparando habilitante / final' },
+        { id: 5, name: 'Neuropsicología', status: 'Habilitante pendiente', note: 'Rehacer instancia' },
+        { id: 6, name: 'Desarrollos del Psicoanálisis', status: 'Habilitante pendiente', note: 'Rehacer instancia' }
+      ],
+      events: [],
+      schedule: [],
+      drives: [],
+      activeDriveId: null
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        return raw ? { ...defaultData, ...JSON.parse(raw) } : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+    function saveState() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const labels = {
+        hoy: 'PRINCIPAL / Mi día',
+        materias: 'PRINCIPAL / Materias',
+        fechas: 'PRINCIPAL / Fechas y exámenes',
+        horarios: 'PRINCIPAL / Horarios',
+        drive: 'MATERIAL / Apuntes (Drive)',
+        datos: 'MATERIAL / Respaldo y datos'
+      };
+      document.getElementById('crumb').textContent = labels[id] || '';
+      toggleMenu(false);
+    }
+    function toggleMenu(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('overlay').classList.toggle('open', open);
+    }
+
+    // Clock & Date
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('es-AR');
+      const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const str = now.toLocaleDateString('es-AR', opts);
+      document.getElementById('today-date').textContent = str.charAt(0).toUpperCase() + str.slice(1);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Tasks
+    function addTask() {
+      const inp = document.getElementById('task-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      state.tasks.unshift({ id: Date.now(), text, tag: document.getElementById('task-tag').value, done: false });
+      inp.value = '';
+      saveState();
+    }
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveState();
+    }
+    function delTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+    }
+
+    // Study hours
+    function addStudy(h) { state.studyHours = Math.round((state.studyHours + h) * 10) / 10; saveState(); }
+    function resetStudy() { state.studyHours = 0; saveState(); }
+
+    // Materias
+    function addMateria() {
+      const name = document.getElementById('mat-name').value.trim();
+      if (!name) return;
+      state.materias.push({
+        id: Date.now(),
+        name,
+        status: document.getElementById('mat-status').value,
+        note: document.getElementById('mat-note').value.trim()
+      });
+      document.getElementById('mat-name').value = '';
+      document.getElementById('mat-note').value = '';
+      saveState();
+    }
+    function delMateria(id) {
+      state.materias = state.materias.filter(m => m.id !== id);
+      saveState();
+    }
+
+    // Events
+    function addEvent() {
+      const title = document.getElementById('ev-title').value.trim();
+      const date = document.getElementById('ev-date').value;
+      if (!title || !date) return;
+      state.events.push({ id: Date.now(), title, date, type: document.getElementById('ev-type').value });
+      state.events.sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('ev-title').value = '';
+      document.getElementById('ev-date').value = '';
+      saveState();
+    }
+    function delEvent(id) {
+      state.events = state.events.filter(e => e.id !== id);
+      saveState();
+    }
+
+    // Schedule
+    function addSchedule() {
+      const day = document.getElementById('sc-day').value;
+      const time = document.getElementById('sc-time').value.trim();
+      const mat = document.getElementById('sc-mat').value.trim();
+      const room = document.getElementById('sc-room').value.trim();
+      if (!time || !mat) return;
+      state.schedule.push({ id: Date.now(), day, time, mat, room });
+      document.getElementById('sc-time').value = '';
+      document.getElementById('sc-mat').value = '';
+      document.getElementById('sc-room').value = '';
+      saveState();
+    }
+    function delSchedule(id) {
+      state.schedule = state.schedule.filter(s => s.id !== id);
+      saveState();
+    }
+
+    // Drive Embed
+    function extractDriveId(input) {
+      const m = input.match(/\/folders\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : input.trim();
+    }
+    function addDrive() {
+      const name = document.getElementById('drive-name').value.trim();
+      const raw = document.getElementById('drive-url').value.trim();
+      if (!name || !raw) return;
+      const folderId = extractDriveId(raw);
+      const id = Date.now();
+      state.drives.push({ id, name, folderId });
+      state.activeDriveId = id;
+      document.getElementById('drive-name').value = '';
+      document.getElementById('drive-url').value = '';
+      saveState();
+    }
+    function selectDrive(id) { state.activeDriveId = id; saveState(); }
+    function delDrive(id) {
+      state.drives = state.drives.filter(d => d.id !== id);
+      if (state.activeDriveId === id) state.activeDriveId = state.drives[0]?.id || null;
+      saveState();
+    }
+
+    // Backup
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'panel-psico-nahuel-backup.json';
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = { ...defaultData, ...JSON.parse(r.result) };
+          saveState();
+          alert('Datos importados correctamente.');
+        } catch {
+          alert('El archivo no es válido.');
+        }
+      };
+      r.readAsText(file);
+    }
+
+    function statusClass(s) {
+      if (s === 'Promocionada' || s === 'Cursada aprobada') return 'ok';
+      if (s === 'Habilitante pendiente') return 'bad';
+      return 'warn';
+    }
+
+    function renderAll() {
+      // Tasks
+      const pending = state.tasks.filter(t => !t.done).length;
+      const done = state.tasks.filter(t => t.done).length;
+      const total = state.tasks.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('stat-pending').textContent = pending;
+      document.getElementById('stat-done').textContent = done;
+      document.getElementById('stat-materias').textContent = state.materias.length;
+      document.getElementById('progress-txt').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      document.getElementById('task-list').innerHTML = total
+        ? state.tasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <div class="task-left">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
+              <span class="task-text">${t.text}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tag">${t.tag}</span>
+              <button class="btn-danger" onclick="delTask(${t.id})">✕</button>
+            </div>
+          </div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">No hay tareas cargadas.</p>';
+
+      // Study hours
+      const spct = Math.min(100, Math.round((state.studyHours / 3) * 100));
+      document.getElementById('study-bar').style.width = spct + '%';
+      document.getElementById('study-detail').textContent = `${state.studyHours} hs de 3 hs`;
+      document.getElementById('study-badge').textContent = `Objetivo diario: ${state.studyHours} / 3 hs`;
+
+      // Next event stat
+      const today = new Date(); today.setHours(0,0,0,0);
+      const upcoming = state.events.filter(e => new Date(e.date + 'T00:00:00') >= today);
+      if (upcoming.length) {
+        const diff = Math.ceil((new Date(upcoming[0].date + 'T00:00:00') - today) / 86400000);
+        document.getElementById('stat-next').textContent = diff === 0 ? 'Hoy' : diff;
+        document.getElementById('stat-next-lbl').textContent = upcoming[0].title;
+      } else {
+        document.getElementById('stat-next').textContent = '—';
+        document.getElementById('stat-next-lbl').textContent = 'Sin fechas próximas';
+      }
+
+      document.getElementById('upcoming-mini').innerHTML = upcoming.length
+        ? upcoming.slice(0, 3).map(e => `
+          <div class="task-item">
+            <span><b>${e.title}</b><br><small style="color:var(--muted);">${e.date}</small></span>
+            <span class="tag">${e.type}</span>
+          </div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">Agregá tus fechas en la pestaña "Fechas y exámenes".</p>';
+
+      // Materias
+      document.getElementById('materias-grid').innerHTML = state.materias.map(m => `
+        <div class="materia-card">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+            <h4>${m.name}</h4>
+            <button class="btn-danger" onclick="delMateria(${m.id})">✕</button>
+          </div>
+          <div><span class="tag ${statusClass(m.status)}">${m.status}</span></div>
+          ${m.note ? `<div class="materia-meta">${m.note}</div>` : ''}
+        </div>`).join('');
+
+      // Events
+      document.getElementById('events-list').innerHTML = state.events.length
+        ? state.events.map(e => `
+          <div class="task-item">
+            <div><b>${e.title}</b> <span style="color:var(--muted);font-size:13px;">— ${e.date}</span></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tag">${e.type}</span>
+              <button class="btn-danger" onclick="delEvent(${e.id})">✕</button>
+            </div>
+          </div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">Todavía no cargaste fechas.</p>';
+
+      // Schedule
+      document.getElementById('schedule-body').innerHTML = state.schedule.length
+        ? state.schedule.map(s => `
+          <tr>
+            <td>${s.day}</td>
+            <td>${s.time}</td>
+            <td><b>${s.mat}</b></td>
+            <td>${s.room || '—'}</td>
+            <td><button class="btn-danger" onclick="delSchedule(${s.id})">✕</button></td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" style="color:var(--muted);">Sin horarios cargados aún.</td></tr>';
+
+      // Drive
+      const tabs = document.getElementById('drive-tabs');
+      tabs.innerHTML = state.drives.map(d => `
+        <div style="display:inline-flex;align-items:center;gap:4px;">
+          <button class="${d.id === state.activeDriveId ? 'btn' : 'btn-soft'}" onclick="selectDrive(${d.id})">${d.name}</button>
+          <button class="btn-danger" onclick="delDrive(${d.id})" title="Quitar">✕</button>
+        </div>`).join('');
+
+      const activeDrive = state.drives.find(d => d.id === state.activeDriveId);
+      const frame = document.getElementById('drive-frame');
+      const empty = document.getElementById('drive-empty');
+      if (activeDrive) {
+        frame.style.display = 'block';
+        empty.style.display = 'none';
+        frame.src = `https://drive.google.com/embeddedfolderview?id=${activeDrive.folderId}#list`;
+      } else {
+        frame.style.display = 'none';
+        empty.style.display = 'block';
+      }
+    }
+
+    renderAll();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
