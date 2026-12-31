@@ -137,6 +137,15 @@
     .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
     .legend-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; color: var(--muted); align-items: center; }
+    .filter-chip { border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .filter-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .next-class-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; background: #FAF6F7; border: 1px solid var(--border); margin-bottom: 14px; font-size: 13px; }
+    .conflict-banner { padding: 10px 14px; border-radius: 12px; background: var(--bad-bg); color: var(--bad); border: 1px solid rgba(139,30,46,0.25); margin-bottom: 12px; font-size: 12px; font-weight: 600; display: none; }
+    .backup-status { font-size: 12px; color: var(--muted); padding: 10px 12px; border-radius: 12px; background: #FAF6F7; border: 1px solid var(--border); margin-bottom: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .backup-status.dirty { border-color: rgba(138,83,0,0.35); background: var(--warn-bg); color: var(--warn); }
+    body.compact-mode .task-item { padding: 7px 10px; }
+    body.compact-mode .blocker-note, body.compact-mode .task-item small { display: none; }
+    body.compact-mode .materia-meta { display: none; }
 
     /* Auto summary strip in Historia */
     .auto-strip {
@@ -233,12 +242,13 @@
       <button class="nav-btn" data-sec="historia" onclick="showSection('historia', this)">🎓 Historia Académica</button>
       <button class="nav-btn" data-sec="correlativas" onclick="showSection('correlativas', this)">🗺 Correlativas</button>
       <button class="nav-btn" data-sec="drive" onclick="showSection('drive', this)">📂 Apuntes (Drive)</button>
+      <button class="nav-btn" data-sec="tramites" onclick="showSection('tramites', this)">🏛 Mesas / Trámites</button>
       <button class="nav-btn" data-sec="datos" onclick="showSection('datos', this)">💾 Respaldo y datos</button>
     </nav>
 
     <div class="sidebar-footer">
       <a class="quick-link" href="https://psicologia.campus.mdp.edu.ar/" target="_blank">Psico Campus <span>↗</span></a>
-      <a class="quick-link" href="https://autogestion.mdp.edu.ar/" target="_blank">SIU-Guaraní <span>↗</span></a>
+      <a class="quick-link" href="https://portalsiu.mdp.edu.ar/autogestion/acceso/login?ref=https://portalsiu.mdp.edu.ar/autogestion/inicio_alumno" target="_blank">SIU-Guaraní <span>↗</span></a>
       <a class="quick-link" href="https://notebooklm.google.com/" target="_blank">NotebookLM <span>↗</span></a>
     </div>
   </aside>
@@ -251,6 +261,7 @@
       </div>
       <div class="topbar-right">
         <input type="search" id="global-search" placeholder="Buscar tareas, materias, fechas..." oninput="renderAll()" style="padding:6px 12px;font-size:13px;width:210px;" />
+        <button class="btn-soft" id="compact-btn" type="button" onclick="toggleCompactMode()" title="Compactar tarjetas">Compacto</button>
         <button class="btn-soft" id="undo-top-btn" onclick="undoDelete()" style="display:none;">↶ Deshacer</button>
         <div class="pill" id="clock">--:--:--</div>
       </div>
@@ -267,6 +278,9 @@
         <div class="hero-badge" id="study-badge">Objetivo diario: 0 / 3 hs</div>
       </div>
 
+      <div class="next-class-banner" id="next-class-banner">
+        <span><b>Próxima clase:</b> cargando…</span>
+      </div>
       <div class="stats-grid">
         <div class="stat-card"><div class="num" id="stat-pending">0</div><div class="lbl">Pendientes de hoy</div></div>
         <div class="stat-card"><div class="num" id="stat-done">0</div><div class="lbl">Completadas hoy</div></div>
@@ -351,6 +365,10 @@
           <button type="button" class="btn-soft" onclick="setColor('#6D28D9')">Violeta</button>
         </div>
 
+        <div class="form-row" id="cal-type-filters" style="margin-top:6px;margin-bottom:4px;">
+          <span style="font-size:12px;color:var(--muted);">Capas visibles:</span>
+        </div>
+
         <div class="year-grid" id="year-grid"></div>
       </div>
 
@@ -409,6 +427,7 @@
           <input type="color" id="sc-color" value="#6E1C2F" title="Color de la materia" />
           <button class="btn" onclick="addSchedule()">+ Agregar</button>
         </div>
+        <div class="conflict-banner" id="schedule-conflicts"></div>
         <div class="table-wrap">
           <div class="timetable-grid" id="timetable-grid"></div>
         </div>
@@ -531,17 +550,54 @@
       </div>
     </section>
 
+    <!-- MESAS / TRÁMITES (BLOQUE 4) -->
+    <section class="section" id="sec-tramites">
+      <div class="card">
+        <div class="card-head">
+          <h3>Mesas de examen y gestión UNMDP</h3>
+          <span class="tag" id="tramites-count">0 pendientes</span>
+        </div>
+        <div class="form-row">
+          <input type="text" id="tr-title" class="grow" placeholder="Ej: Inscripción finales / Pedido Secretaría / Expediente OCA" />
+          <select id="tr-cat">
+            <option value="Mesa / Final">Mesa / Final</option>
+            <option value="Habilitante">Habilitante</option>
+            <option value="Secretaría Académica">Secretaría Académica</option>
+            <option value="Consejo Académico">Consejo Académico</option>
+          </select>
+          <input type="date" id="tr-due" />
+          <button class="btn" onclick="addTramite()">+ Sumar</button>
+        </div>
+        <div class="task-list" id="tramites-list"></div>
+      </div>
+    </section>
+
     <!-- DATOS -->
     <section class="section" id="sec-datos">
       <div class="card">
         <div class="card-head"><h3>Respaldo de datos (Exportar / Importar)</h3></div>
+        <div class="backup-status" id="backup-status">
+          <span id="backup-info">Sin registro de exportación previa.</span>
+          <span id="backup-dirty-badge" class="tag warn" style="display:none;">Cambios sin exportar</span>
+        </div>
         <div class="form-row">
           <button class="btn" onclick="exportData()">⬇ Descargar copia (.json)</button>
           <label class="btn-soft" style="cursor:pointer;">
             ⬆ Importar copia (.json)
             <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
           </label>
+          <button class="btn-soft" type="button" onclick="exportHistoriaCSV()">📄 Exportar Historia (.csv)</button>
+          <button class="btn-soft" type="button" onclick="copyResumenTexto()">📋 Copiar resumen</button>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Pegar filas rápidas desde SIU (CSV / TSV)</h3></div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+          Formato por línea: <code>CODIGO;Materia;Estado;Detalle</code> (ej: <code>PSI020;Neuropsicología;Regularidad aprobada;Final pendiente</code>)
+        </p>
+        <textarea id="siu-paste-area" rows="4" style="width:100%;margin-bottom:8px;" placeholder="PSI020;Neuropsicología;Regularidad aprobada;Cursada aprobada"></textarea>
+        <button class="btn" type="button" onclick="importSiuPaste()">Importar filas a Historia</button>
       </div>
     </section>
   </main>
@@ -593,7 +649,13 @@
       drives: [],
       activeDriveId: null,
       historia: structuredClone(defaultHistoria),
-      historiaMeta: { avance: '11.11%', promCon: '4.56', promSin: '6.40' }
+      historiaMeta: { avance: '11.11%', promCon: '4.56', promSin: '6.40' },
+      backupMeta: { lastExport: null, dirty: false },
+      compactMode: false,
+      tramites: [
+        { id: 1, title: 'Seguimiento expediente finales virtuales (OCA 633/23)', cat: 'Consejo Académico', due: '', done: false },
+        { id: 2, title: 'Revisar fechas de inscripción a mesas y habilitantes', cat: 'Mesa / Final', due: '', done: false }
+      ]
     };
 
     let state = loadState();
@@ -610,13 +672,16 @@
           ...defaultData,
           ...parsed,
           historia: Array.isArray(parsed.historia) && parsed.historia.length ? parsed.historia : structuredClone(defaultHistoria),
-          historiaMeta: { ...defaultData.historiaMeta, ...(parsed.historiaMeta || {}) }
+          historiaMeta: { ...defaultData.historiaMeta, ...(parsed.historiaMeta || {}) },
+          backupMeta: { ...defaultData.backupMeta, ...(parsed.backupMeta || {}) },
+          tramites: Array.isArray(parsed.tramites) ? parsed.tramites : structuredClone(defaultData.tramites)
         };
       } catch {
         return structuredClone(defaultData);
       }
     }
-    function saveState() {
+    function saveState(markDirty = true) {
+      if (markDirty && state.backupMeta) state.backupMeta.dirty = true;
       localStorage.setItem(KEY, JSON.stringify(state));
       renderAll();
     }
@@ -675,6 +740,7 @@
         historia: 'MATERIAL / Historia Académica',
         correlativas: 'MATERIAL / Correlativas',
         drive: 'MATERIAL / Apuntes (Drive)',
+        tramites: 'GESTIÓN / Mesas y Trámites',
         datos: 'MATERIAL / Respaldo y datos'
       };
       document.getElementById('crumb').textContent = labels[id] || '';
@@ -755,10 +821,200 @@
       saveState();
     }
 
+    const eventTypes = ['Habilitante', 'Final', 'Parcial', 'Cursada', 'Entrega'];
+    let activeEventTypes = new Set(eventTypes);
+    function toggleEventType(type) {
+      if (activeEventTypes.has(type)) {
+        if (activeEventTypes.size > 1) activeEventTypes.delete(type);
+      } else {
+        activeEventTypes.add(type);
+      }
+      renderCalendar();
+      renderEvents();
+      renderTramites();
+      renderBackupStatus();
+      document.body.classList.toggle('compact-mode', !!state.compactMode);
+      const cBtn = document.getElementById('compact-btn');
+      if (cBtn) cBtn.classList.toggle('active', !!state.compactMode);
+    }
+
+    function toggleCompactMode() {
+      state.compactMode = !state.compactMode;
+      saveState(false);
+    }
+
+    function renderBackupStatus() {
+      const info = document.getElementById('backup-info');
+      const badge = document.getElementById('backup-dirty-badge');
+      const box = document.getElementById('backup-status');
+      if (!info || !badge || !box) return;
+      const meta = state.backupMeta || { lastExport: null, dirty: false };
+      info.textContent = meta.lastExport ? `Último respaldo: ${meta.lastExport}` : 'Sin registro de exportación previa.';
+      badge.style.display = meta.dirty ? 'inline-block' : 'none';
+      box.classList.toggle('dirty', !!meta.dirty);
+    }
+
+    function exportHistoriaCSV() {
+      const rows = [['Codigo', 'Materia', 'Estado', 'Detalle']];
+      state.historia.forEach(h => rows.push([h.code || '', h.name, h.status, h.detail || '']));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'historia-academica-psico-unmdp.csv';
+      a.click();
+    }
+
+    function copyResumenTexto() {
+      const meta = state.historiaMeta || {};
+      const txt = `Panel Psico Nahuel — Avance SIU: ${meta.avance || '—'} | Prom c/apl: ${meta.promCon || '—'} | Prom s/apl: ${meta.promSin || '—'}`;
+      navigator.clipboard?.writeText(txt).then(() => alert('Resumen copiado.')).catch(() => alert(txt));
+    }
+
+    function importSiuPaste() {
+      const area = document.getElementById('siu-paste-area');
+      if (!area) return;
+      const lines = area.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let count = 0;
+      const validStatuses = ['Final aprobado', 'Promocionada', 'Regularidad aprobada', 'Pendiente / Reprobada'];
+      lines.forEach(line => {
+        const parts = line.split(/[;\t]/).map(p => p.trim());
+        if (parts.length < 2) return;
+        const code = (parts[0] || 'PSI').toUpperCase();
+        const name = parts[1];
+        const status = validStatuses.includes(parts[2]) ? parts[2] : 'Regularidad aprobada';
+        const detail = parts.slice(3).join(' · ') || 'Importado desde SIU';
+        const existing = state.historia.find(h => h.code === code || h.name.toLowerCase() === name.toLowerCase());
+        if (existing) {
+          existing.status = status;
+          existing.detail = detail;
+        } else {
+          state.historia.unshift({ id: Date.now() + count, code, name, status, detail });
+        }
+        count++;
+      });
+      if (count) {
+        area.value = '';
+        saveState();
+        alert(`Se importaron/actualizaron ${count} materias.`);
+      }
+    }
+
+    function addTramite() {
+      const inp = document.getElementById('tr-title');
+      const title = inp.value.trim();
+      if (!title) return;
+      state.tramites.unshift({
+        id: Date.now(),
+        title,
+        cat: document.getElementById('tr-cat').value,
+        due: document.getElementById('tr-due').value,
+        done: false
+      });
+      inp.value = '';
+      document.getElementById('tr-due').value = '';
+      saveState();
+    }
+    function toggleTramite(id) {
+      const t = state.tramites.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveState();
+    }
+    function delTramite(id) {
+      const idx = state.tramites.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      state.tramites.splice(idx, 1);
+      saveState();
+    }
+    function renderTramites() {
+      const el = document.getElementById('tramites-list');
+      const badge = document.getElementById('tramites-count');
+      if (!el) return;
+      const pending = state.tramites.filter(t => !t.done).length;
+      if (badge) badge.textContent = `${pending} pendientes`;
+      el.innerHTML = state.tramites.length
+        ? state.tramites.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <div class="task-left">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTramite(${t.id})" />
+              <div>
+                <span class="task-text"><b>${t.title}</b></span>
+                ${t.due ? `<br><small style="color:var(--muted);">Vence: ${t.due}</small>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tag">${t.cat}</span>
+              <button class="btn-danger" onclick="delTramite(${t.id})">✕</button>
+            </div>
+          </div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">Sin trámites cargados.</p>';
+    }
+    function renderEventTypeFilters() {
+      const wrap = document.getElementById('cal-type-filters');
+      if (!wrap) return;
+      wrap.innerHTML = `<span style="font-size:12px;color:var(--muted);">Capas visibles:</span>` +
+        eventTypes.map(t => `<button type="button" class="filter-chip ${activeEventTypes.has(t) ? 'active' : ''}" onclick="toggleEventType('${t}')">${t}</button>`).join('');
+    }
+    function toMins(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+    function getScheduleConflicts() {
+      const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+      const conflicts = [];
+      days.forEach(day => {
+        const items = state.schedule.filter(s => s.day === day && s.start && s.end);
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const aS = toMins(items[i].start), aE = toMins(items[i].end);
+            const bS = toMins(items[j].start), bE = toMins(items[j].end);
+            if (aS !== null && bS !== null && aS < bE && bS < aE) {
+              conflicts.push(`${day}: "${items[i].mat}" (${items[i].start}-${items[i].end}) se superpone con "${items[j].mat}" (${items[j].start}-${items[j].end})`);
+            }
+          }
+        }
+      });
+      return conflicts;
+    }
+    function renderNextClassBanner() {
+      const el = document.getElementById('next-class-banner');
+      if (!el) return;
+      if (!state.schedule.length) {
+        el.innerHTML = `<span><b>Próxima clase:</b> sin horarios cargados todavía.</span><button class="btn-soft" onclick="showSection('horarios', document.querySelector('[data-sec=horarios]'))">Cargar horarios</button>`;
+        return;
+      }
+      const now = new Date();
+      const mapDay = { 1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes' };
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const todayName = mapDay[now.getDay()];
+      let found = null;
+      if (todayName) {
+        const todaySlots = state.schedule
+          .filter(s => s.day === todayName && (toMins(s.end) ?? 9999) > nowMins)
+          .sort((a, b) => (toMins(a.start) ?? 0) - (toMins(b.start) ?? 0));
+        if (todaySlots.length) found = { ...todaySlots[0], when: 'Hoy' };
+      }
+      if (!found) {
+        const order = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+        const startIdx = now.getDay() >= 1 && now.getDay() <= 5 ? (now.getDay() % 5) : 0;
+        for (let offset = 1; offset <= 7; offset++) {
+          const dName = order[(startIdx + offset - 1) % 5];
+          const slots = state.schedule.filter(s => s.day === dName).sort((a, b) => (toMins(a.start) ?? 0) - (toMins(b.start) ?? 0));
+          if (slots.length) { found = { ...slots[0], when: dName }; break; }
+        }
+      }
+      if (!found) {
+        el.innerHTML = `<span><b>Próxima clase:</b> sin clases programadas.</span>`;
+        return;
+      }
+      el.innerHTML = `<span><b>Próxima clase (${found.when}):</b> ${found.mat} · ${found.start && found.end ? `${found.start}–${found.end}` : found.time}${found.room ? ` · 📍 ${found.room}` : ''}</span><span class="tag">${found.kind || 'Cursada'}</span>`;
+    }
     function renderCalendar() {
+      renderEventTypeFilters();
       document.getElementById('cal-year-label').textContent = calYear;
       const byDate = {};
-      state.events.forEach(e => {
+      state.events.filter(e => activeEventTypes.has(e.type)).forEach(e => {
         if (!byDate[e.date]) byDate[e.date] = [];
         byDate[e.date].push(e);
       });
@@ -826,6 +1082,14 @@
     }
     function renderTimetable() {
       const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+      const todayMap = { 1: 'Lunes', 2: 'Martes', 3: 'Miércoles', 4: 'Jueves', 5: 'Viernes' };
+      const todayDay = todayMap[new Date().getDay()];
+      const conflicts = getScheduleConflicts();
+      const cBanner = document.getElementById('schedule-conflicts');
+      if (cBanner) {
+        cBanner.style.display = conflicts.length ? 'block' : 'none';
+        cBanner.innerHTML = conflicts.length ? '⚠ Superposición detectada: ' + conflicts.join(' · ') : '';
+      }
       const grid = document.getElementById('timetable-grid');
       if (!grid) return;
 
@@ -853,7 +1117,7 @@
           }).join('')
           : '<div class="slot-empty">Libre</div>';
 
-        return `<div class="day-col"><div class="day-col-head">${day}</div>${cards}</div>`;
+        return `<div class="day-col ${day === todayDay ? 'today-col' : ''}"><div class="day-col-head">${day}${day === todayDay ? ' · Hoy' : ''}</div>${cards}</div>`;
       }).join('');
     }
 
@@ -897,6 +1161,8 @@
       a.href = URL.createObjectURL(blob);
       a.download = 'panel-psico-nahuel-backup.json';
       a.click();
+      state.backupMeta = { lastExport: new Date().toLocaleString('es-AR'), dirty: false };
+      saveState(false);
     }
     function importData(e) {
       const file = e.target.files[0];
@@ -927,9 +1193,10 @@
     function renderEvents() {
       const q = (document.getElementById('global-search')?.value || '').toLowerCase();
       const filtered = state.events.filter(e => {
+        const matchType = activeEventTypes.has(e.type);
         const matchDay = !selectedDay || e.date === selectedDay;
         const matchQ = !q || e.title.toLowerCase().includes(q) || e.type.toLowerCase().includes(q);
-        return matchDay && matchQ;
+        return matchType && matchDay && matchQ;
       });
       document.getElementById('selected-day-title').textContent = selectedDay ? `Fechas del ${selectedDay}` : 'Fechas cargadas';
       document.getElementById('clear-day-filter').style.display = selectedDay ? 'inline-block' : 'none';
@@ -1286,6 +1553,7 @@
           ${m.note ? `<div class="materia-meta">${m.note}</div>` : ''}
         </div>`).join('');
 
+      renderNextClassBanner();
       renderTimetable();
 
       const qDrive = (document.getElementById('global-search')?.value || '').toLowerCase();
