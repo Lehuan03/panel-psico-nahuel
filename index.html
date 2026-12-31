@@ -50,359 +50,190 @@
       padding: 24px 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       position: fixed;
       inset: 0 auto 0 0;
       z-index: 40;
       transition: transform 0.25s ease;
     }
-    .brand {
-      padding: 0 8px;
-    }
-    .brand small {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.75;
-      margin-bottom: 4px;
-    }
-    .brand h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      line-height: 1.15;
-      color: #fff;
-    }
-    .brand span {
-      display: block;
-      font-size: 12px;
-      opacity: 0.75;
-      margin-top: 4px;
-    }
+    .brand small { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; margin-bottom: 4px; }
+    .brand h1 { font-family: 'Playfair Display', serif; font-size: 24px; line-height: 1.15; color: #fff; }
+    .brand span { display: block; font-size: 12px; opacity: 0.75; margin-top: 4px; }
     .nav-group { display: flex; flex-direction: column; gap: 4px; }
-    .nav-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.55;
-      padding: 6px 10px;
-    }
+    .nav-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.55; padding: 6px 10px; }
     .nav-btn {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--sidebar-text);
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: 0.15s;
+      width: 100%; border: 0; background: transparent; color: var(--sidebar-text);
+      text-align: left; padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.15s;
     }
     .nav-btn:hover { background: var(--sidebar-hover); }
-    .nav-btn.active {
-      background: var(--sidebar-active);
-      color: var(--sidebar-active-text);
-      font-weight: 600;
-    }
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .nav-btn.active { background: var(--sidebar-active); color: var(--sidebar-active-text); font-weight: 600; }
+    .sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 6px; }
     .quick-link {
-      color: var(--sidebar-text);
-      text-decoration: none;
-      font-size: 13px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.08);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--sidebar-text); text-decoration: none; font-size: 13px; padding: 7px 10px;
+      border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;
     }
     .quick-link:hover { background: rgba(255,255,255,0.16); }
 
-    /* Mobile topbar */
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 30;
-    }
-    .menu-toggle {
-      display: none;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--accent);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 18px;
-      cursor: pointer;
-    }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 30; }
+    .menu-toggle { display: none; border: 1px solid var(--border); background: var(--card); color: var(--accent); border-radius: 10px; padding: 8px 12px; font-size: 18px; cursor: pointer; }
 
-    /* Main */
-    .main {
-      flex: 1;
-      margin-left: 260px;
-      padding: 24px 28px 60px;
-      max-width: 1200px;
-      width: 100%;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
+    .main { flex: 1; margin-left: 260px; padding: 24px 28px 90px; max-width: 1260px; width: 100%; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
     .topbar-left { display: flex; align-items: center; gap: 12px; }
     .crumb { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      box-shadow: var(--shadow);
-    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--accent); box-shadow: var(--shadow); }
 
-    /* Banner */
     .hero {
-      background: linear-gradient(135deg, #4B1120 0%, #6E1C2F 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 26px 28px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      background: linear-gradient(135deg, #3B0D18 0%, #6E1C2F 100%);
+      color: #fff; border-radius: 20px; padding: 24px 28px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
       box-shadow: 0 8px 24px rgba(59, 13, 24, 0.16);
     }
     .hero small { opacity: 0.8; font-size: 13px; display: block; margin-bottom: 6px; }
     .hero h2 { font-family: 'Playfair Display', serif; font-size: 30px; margin-bottom: 6px; }
     .hero p { opacity: 0.9; font-size: 14px; }
-    .hero-badge {
-      background: rgba(255,255,255,0.16);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-    }
+    .hero-badge { background: rgba(255,255,255,0.16); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
 
-    /* Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-    .stat-card .num {
-      font-family: 'Playfair Display', serif;
-      font-size: 30px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .stat-card .num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
     .stat-card .lbl { font-size: 13px; color: var(--muted); }
 
-    /* Cards & Layout */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .card-head h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      color: var(--text);
-    }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-head h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text); }
 
-    /* Buttons & Inputs */
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .btn:hover { background: var(--sidebar-bg); }
-    .btn-soft {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 0;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-danger {
-      background: transparent;
-      color: var(--bad);
-      border: 0;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    input, select, textarea {
-      font-family: inherit;
-      font-size: 14px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      outline: none;
-    }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-danger { background: transparent; color: var(--bad); border: 0; cursor: pointer; font-size: 13px; font-weight: 600; }
+
+    .form-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+    input, select, textarea { font-family: inherit; font-size: 14px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--text); outline: none; }
+    input[type="color"] { padding: 3px; width: 46px; height: 38px; cursor: pointer; }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .grow { flex: 1; min-width: 160px; }
 
-    /* Progress bar */
-    .progress-wrap {
-      background: var(--accent-soft);
-      height: 10px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0 14px;
-    }
-    .progress-bar {
-      background: var(--accent);
-      height: 100%;
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+    .progress-wrap { background: var(--accent-soft); height: 10px; border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+    .progress-bar { background: var(--accent); height: 100%; width: 0%; transition: width 0.25s ease; }
 
-    /* Lists */
     .task-list { display: flex; flex-direction: column; gap: 8px; }
-    .task-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-    }
+    .task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
     .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
     .task-left { display: flex; align-items: center; gap: 10px; }
     .task-left input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
-    .tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      white-space: nowrap;
-    }
+
+    .tag { font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
     .tag.ok { background: var(--ok-bg); color: var(--ok); }
     .tag.warn { background: var(--warn-bg); color: var(--warn); }
     .tag.bad { background: var(--bad-bg); color: var(--bad); }
+    .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
-    /* Materias Grid */
-    .materias-grid {
+    /* Annual Calendar */
+    .year-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
+      margin-top: 12px;
     }
-    .materia-card {
-      background: #fff;
+    .month-card {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 12px;
+      background: #fff;
+    }
+    .month-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: capitalize;
+    }
+    .dow-row, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+    .dow-row span { font-size: 10px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+    .day-cell {
+      aspect-ratio: 1;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 11px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      background: #FAF6F7;
+      color: var(--text);
     }
-    .materia-card h4 { font-size: 16px; color: var(--text); }
+    .day-cell.empty { background: transparent; cursor: default; }
+    .day-cell.today { border-color: var(--accent); font-weight: 700; }
+    .day-cell.selected { outline: 2px solid var(--sidebar-bg); }
+    .day-dots { display: flex; gap: 2px; position: absolute; bottom: 2px; }
+    .day-dots i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+
+    .materias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .materia-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .materia-meta { font-size: 12px; color: var(--muted); }
 
-    /* Schedule Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px;
-      text-align: left;
-      vertical-align: top;
-    }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
     th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-    /* Drive embed */
-    .drive-frame {
-      width: 100%;
-      height: 460px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #fff;
-    }
+    .drive-frame { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
     .section { display: none; }
     .section.active { display: block; }
 
-    @media (max-width: 920px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2 { grid-template-columns: 1fr; }
+    /* Undo Toast */
+    .undo-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--sidebar-bg);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      z-index: 80;
+      font-size: 13px;
     }
+    .undo-toast.show { display: flex; }
+    .undo-btn {
+      background: var(--sidebar-active);
+      color: var(--sidebar-active-text);
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1020px) { .year-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 920px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
     @media (max-width: 780px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .overlay.open { display: block; }
       .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .main { margin-left: 0; padding: 16px 14px 48px; }
+      .main { margin-left: 0; padding: 16px 14px 90px; }
+      .year-grid { grid-template-columns: 1fr; }
       .hero h2 { font-size: 24px; }
     }
   </style>
 </head>
 <body>
-
   <div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>
 
   <aside class="sidebar" id="sidebar">
@@ -415,14 +246,15 @@
     <nav class="nav-group">
       <div class="nav-label">Principal</div>
       <button class="nav-btn active" data-sec="hoy" onclick="showSection('hoy', this)">✦ Mi día</button>
+      <button class="nav-btn" data-sec="calendario" onclick="showSection('calendario', this)">🗓 Calendario anual</button>
       <button class="nav-btn" data-sec="materias" onclick="showSection('materias', this)">📚 Materias</button>
-      <button class="nav-btn" data-sec="fechas" onclick="showSection('fechas', this)">📅 Fechas y exámenes</button>
       <button class="nav-btn" data-sec="horarios" onclick="showSection('horarios', this)">🕒 Horarios</button>
     </nav>
 
     <nav class="nav-group">
-      <div class="nav-label">Material</div>
+      <div class="nav-label">Material y gestión</div>
       <button class="nav-btn" data-sec="drive" onclick="showSection('drive', this)">📂 Apuntes (Drive)</button>
+      <button class="nav-btn" data-sec="gestion" onclick="showSection('gestion', this)">🏛 Propuestas UNMDP</button>
       <button class="nav-btn" data-sec="datos" onclick="showSection('datos', this)">💾 Respaldo y datos</button>
     </nav>
 
@@ -440,6 +272,7 @@
         <div class="crumb" id="crumb">PRINCIPAL / Mi día</div>
       </div>
       <div class="topbar-right">
+        <input type="search" id="global-search" placeholder="Buscar tareas, materias, fechas..." oninput="renderAll()" style="padding:6px 12px;font-size:13px;width:210px;" />
         <div class="pill" id="clock">--:--:--</div>
       </div>
     </header>
@@ -456,22 +289,10 @@
       </div>
 
       <div class="stats-grid">
-        <div class="stat-card">
-          <div class="num" id="stat-pending">0</div>
-          <div class="lbl">Pendientes de hoy</div>
-        </div>
-        <div class="stat-card">
-          <div class="num" id="stat-done">0</div>
-          <div class="lbl">Completadas hoy</div>
-        </div>
-        <div class="stat-card">
-          <div class="num" id="stat-materias">0</div>
-          <div class="lbl">Materias cargadas</div>
-        </div>
-        <div class="stat-card">
-          <div class="num" id="stat-next">—</div>
-          <div class="lbl" id="stat-next-lbl">Días para próximo examen</div>
-        </div>
+        <div class="stat-card"><div class="num" id="stat-pending">0</div><div class="lbl">Pendientes de hoy</div></div>
+        <div class="stat-card"><div class="num" id="stat-done">0</div><div class="lbl">Completadas hoy</div></div>
+        <div class="stat-card"><div class="num" id="stat-materias">0</div><div class="lbl">Materias cargadas</div></div>
+        <div class="stat-card"><div class="num" id="stat-next">—</div><div class="lbl" id="stat-next-lbl">Días para próximo examen</div></div>
       </div>
 
       <div class="grid-2">
@@ -499,29 +320,74 @@
             <h3>Horas de estudio hoy</h3>
             <button class="btn-soft" onclick="resetStudy()">Reiniciar</button>
           </div>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-            Registrá tus bloques diarios (meta: 3 hs).
-          </p>
           <div class="form-row">
             <button class="btn-soft" onclick="addStudy(0.5)">+30 min</button>
             <button class="btn-soft" onclick="addStudy(1)">+1 hora</button>
             <button class="btn" onclick="addStudy(1.5)">+1 h 30 m</button>
           </div>
           <div class="progress-wrap"><div class="progress-bar" id="study-bar"></div></div>
-          <div style="font-size:13px; color:var(--muted); margin-bottom:18px;" id="study-detail">0 hs de 3 hs</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;" id="study-detail">0 hs de 3 hs</div>
 
-          <h3 style="font-family:'Playfair Display',serif; font-size:18px; margin-bottom:10px;">Próximas fechas</h3>
+          <h3 style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:10px;">Próximas fechas</h3>
           <div class="task-list" id="upcoming-mini"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- CALENDARIO ANUAL -->
+    <section class="section" id="sec-calendario">
+      <div class="card">
+        <div class="card-head">
+          <h3>Calendario anual visual</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn-soft" onclick="changeYear(-1)">←</button>
+            <strong id="cal-year-label">2027</strong>
+            <button class="btn-soft" onclick="changeYear(1)">→</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <input type="text" id="ev-title" class="grow" placeholder="Ej: Habilitante Neuropsicología / Mesa final" />
+          <input type="date" id="ev-date" />
+          <select id="ev-type">
+            <option value="Habilitante">Habilitante</option>
+            <option value="Final">Final</option>
+            <option value="Parcial">Parcial</option>
+            <option value="Cursada">Cursada</option>
+            <option value="Entrega">Entrega</option>
+          </select>
+          <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;">
+            Color
+            <input type="color" id="ev-color" value="#6E1C2F" />
+          </label>
+          <button class="btn" onclick="addEvent()">+ Sumar fecha</button>
+        </div>
+
+        <div class="form-row" style="margin-bottom:6px;">
+          <span style="font-size:12px;color:var(--muted);">Colores rápidos:</span>
+          <button type="button" class="btn-soft" onclick="setColor('#6E1C2F')">Bordó</button>
+          <button type="button" class="btn-soft" onclick="setColor('#1E6B47')">Verde</button>
+          <button type="button" class="btn-soft" onclick="setColor('#B45309')">Ámbar</button>
+          <button type="button" class="btn-soft" onclick="setColor('#1D4ED8')">Azul</button>
+          <button type="button" class="btn-soft" onclick="setColor('#6D28D9')">Violeta</button>
+        </div>
+
+        <div class="year-grid" id="year-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 id="selected-day-title">Fechas cargadas</h3>
+          <button class="btn-soft" id="clear-day-filter" style="display:none;" onclick="selectDay(null)">Ver todas</button>
+        </div>
+        <div class="task-list" id="events-list"></div>
       </div>
     </section>
 
     <!-- MATERIAS -->
     <section class="section" id="sec-materias">
       <div class="card">
-        <div class="card-head">
-          <h3>Agregar materia</h3>
-        </div>
+        <div class="card-head"><h3>Agregar materia</h3></div>
         <div class="form-row">
           <input type="text" id="mat-name" class="grow" placeholder="Nombre de la materia" />
           <select id="mat-status">
@@ -535,25 +401,6 @@
         </div>
       </div>
       <div class="materias-grid" id="materias-grid"></div>
-    </section>
-
-    <!-- FECHAS -->
-    <section class="section" id="sec-fechas">
-      <div class="card">
-        <div class="card-head"><h3>Fechas, parciales y finales</h3></div>
-        <div class="form-row">
-          <input type="text" id="ev-title" class="grow" placeholder="Ej: Habilitante Neuropsicología" />
-          <input type="date" id="ev-date" />
-          <select id="ev-type">
-            <option value="Habilitante">Habilitante</option>
-            <option value="Final">Final</option>
-            <option value="Parcial">Parcial</option>
-            <option value="Entrega">Entrega</option>
-          </select>
-          <button class="btn" onclick="addEvent()">+ Guardar fecha</button>
-        </div>
-        <div class="task-list" id="events-list"></div>
-      </div>
     </section>
 
     <!-- HORARIOS -->
@@ -575,9 +422,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr><th>Día</th><th>Horario</th><th>Materia</th><th>Aula</th><th></th></tr>
-            </thead>
+            <thead><tr><th>Día</th><th>Horario</th><th>Materia</th><th>Aula</th><th></th></tr></thead>
             <tbody id="schedule-body"></tbody>
           </table>
         </div>
@@ -588,9 +433,6 @@
     <section class="section" id="sec-drive">
       <div class="card">
         <div class="card-head"><h3>Mis carpetas de Google Drive</h3></div>
-        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-          Pegá el link de cualquier carpeta de Drive (con permiso <b>"Cualquier persona con el enlace puede ver"</b>) y la ves directo acá adentro sin subir nada.
-        </p>
         <div class="form-row">
           <input type="text" id="drive-name" placeholder="Nombre (ej: Apuntes Neuro)" />
           <input type="text" id="drive-url" class="grow" placeholder="Link o ID de la carpeta de Google Drive" />
@@ -598,7 +440,25 @@
         </div>
         <div class="form-row" id="drive-tabs"></div>
         <iframe id="drive-frame" class="drive-frame" src="" title="Vista previa de Drive" style="display:none;"></iframe>
-        <p id="drive-empty" style="font-size:13px; color:var(--muted);">Todavía no seleccionaste ninguna carpeta.</p>
+        <p id="drive-empty" style="font-size:13px;color:var(--muted);">Todavía no seleccionaste ninguna carpeta.</p>
+      </div>
+    </section>
+
+    <!-- GESTIÓN UNMDP -->
+    <section class="section" id="sec-gestion">
+      <div class="card">
+        <div class="card-head"><h3>Propuestas y seguimiento estudiantil</h3></div>
+        <div class="form-row">
+          <input type="text" id="prop-title" class="grow" placeholder="Ej: Finales virtuales / Régimen de inasistencias" />
+          <select id="prop-status">
+            <option value="En Consejo">En Consejo</option>
+            <option value="Con Decanato">Con Decanato</option>
+            <option value="Borrador">Borrador</option>
+            <option value="Aprobado">Aprobado</option>
+          </select>
+          <button class="btn" onclick="addProp()">+ Sumar</button>
+        </div>
+        <div class="task-list" id="prop-list"></div>
       </div>
     </section>
 
@@ -606,9 +466,6 @@
     <section class="section" id="sec-datos">
       <div class="card">
         <div class="card-head"><h3>Respaldo de datos (Exportar / Importar)</h3></div>
-        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-          Todo lo que cargás se guarda automáticamente en este dispositivo. Si querés pasarlo entre la compu y el celu (o guardar una copia), usá estos botones.
-        </p>
         <div class="form-row">
           <button class="btn" onclick="exportData()">⬇ Descargar copia (.json)</button>
           <label class="btn-soft" style="cursor:pointer;">
@@ -619,6 +476,11 @@
       </div>
     </section>
   </main>
+
+  <div class="undo-toast" id="undo-toast">
+    <span id="undo-msg">Elemento eliminado</span>
+    <button class="undo-btn" onclick="undoDelete()">Deshacer</button>
+  </div>
 
   <script>
     const KEY = 'panel_psico_nahuel_v1';
@@ -639,10 +501,18 @@
       events: [],
       schedule: [],
       drives: [],
-      activeDriveId: null
+      activeDriveId: null,
+      proposals: [
+        { id: 1, title: 'Finales virtuales estudiantes del interior (Mesa de Entrada)', status: 'Con Decanato' },
+        { id: 2, title: 'Modificación régimen de inasistencias / CIVU 2027', status: 'Borrador' }
+      ]
     };
 
     let state = loadState();
+    let calYear = 2027;
+    let selectedDay = null;
+    let undoStack = [];
+    let undoTimer = null;
 
     function loadState() {
       try {
@@ -657,6 +527,43 @@
       renderAll();
     }
 
+    function pushUndo(type, label, item, index) {
+      undoStack.push({ type, label, item, index });
+      document.getElementById('undo-msg').textContent = `Eliminaste "${label}"`;
+      document.getElementById('undo-toast').classList.add('show');
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        document.getElementById('undo-toast').classList.remove('show');
+      }, 9000);
+    }
+
+    function undoDelete() {
+      const entry = undoStack.pop();
+      if (!entry) return;
+      const listMap = {
+        task: state.tasks,
+        materia: state.materias,
+        event: state.events,
+        schedule: state.schedule,
+        drive: state.drives,
+        prop: state.proposals
+      };
+      const arr = listMap[entry.type];
+      if (arr) {
+        arr.splice(Math.min(entry.index, arr.length), 0, entry.item);
+        if (entry.type === 'drive') state.activeDriveId = entry.item.id;
+        saveState();
+      }
+      if (!undoStack.length) document.getElementById('undo-toast').classList.remove('show');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && undoStack.length) {
+        e.preventDefault();
+        undoDelete();
+      }
+    });
+
     function showSection(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('sec-' + id).classList.add('active');
@@ -664,10 +571,11 @@
       if (btn) btn.classList.add('active');
       const labels = {
         hoy: 'PRINCIPAL / Mi día',
+        calendario: 'PRINCIPAL / Calendario anual',
         materias: 'PRINCIPAL / Materias',
-        fechas: 'PRINCIPAL / Fechas y exámenes',
         horarios: 'PRINCIPAL / Horarios',
         drive: 'MATERIAL / Apuntes (Drive)',
+        gestion: 'MATERIAL / Propuestas UNMDP',
         datos: 'MATERIAL / Respaldo y datos'
       };
       document.getElementById('crumb').textContent = labels[id] || '';
@@ -678,12 +586,10 @@
       document.getElementById('overlay').classList.toggle('open', open);
     }
 
-    // Clock & Date
     function updateClock() {
       const now = new Date();
       document.getElementById('clock').textContent = now.toLocaleTimeString('es-AR');
-      const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      const str = now.toLocaleDateString('es-AR', opts);
+      const str = now.toLocaleDateString('es-AR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
       document.getElementById('today-date').textContent = str.charAt(0).toUpperCase() + str.slice(1);
     }
     setInterval(updateClock, 1000);
@@ -698,17 +604,15 @@
       inp.value = '';
       saveState();
     }
-    function toggleTask(id) {
-      const t = state.tasks.find(x => x.id === id);
-      if (t) t.done = !t.done;
-      saveState();
-    }
+    function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) t.done = !t.done; saveState(); }
     function delTask(id) {
-      state.tasks = state.tasks.filter(x => x.id !== id);
+      const idx = state.tasks.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const [item] = state.tasks.splice(idx, 1);
+      pushUndo('task', item.text, item, idx);
       saveState();
     }
 
-    // Study hours
     function addStudy(h) { state.studyHours = Math.round((state.studyHours + h) * 10) / 10; saveState(); }
     function resetStudy() { state.studyHours = 0; saveState(); }
 
@@ -716,56 +620,94 @@
     function addMateria() {
       const name = document.getElementById('mat-name').value.trim();
       if (!name) return;
-      state.materias.push({
-        id: Date.now(),
-        name,
-        status: document.getElementById('mat-status').value,
-        note: document.getElementById('mat-note').value.trim()
-      });
+      state.materias.push({ id: Date.now(), name, status: document.getElementById('mat-status').value, note: document.getElementById('mat-note').value.trim() });
       document.getElementById('mat-name').value = '';
       document.getElementById('mat-note').value = '';
       saveState();
     }
     function delMateria(id) {
-      state.materias = state.materias.filter(m => m.id !== id);
+      const idx = state.materias.findIndex(m => m.id === id);
+      if (idx === -1) return;
+      const [item] = state.materias.splice(idx, 1);
+      pushUndo('materia', item.name, item, idx);
       saveState();
     }
 
-    // Events
+    // Calendar & Events
+    function changeYear(d) { calYear += d; renderCalendar(); }
+    function setColor(hex) { document.getElementById('ev-color').value = hex; }
+    function selectDay(iso) { selectedDay = iso; renderEvents(); renderCalendar(); }
     function addEvent() {
       const title = document.getElementById('ev-title').value.trim();
       const date = document.getElementById('ev-date').value;
       if (!title || !date) return;
-      state.events.push({ id: Date.now(), title, date, type: document.getElementById('ev-type').value });
+      const color = document.getElementById('ev-color').value || '#6E1C2F';
+      state.events.push({ id: Date.now(), title, date, type: document.getElementById('ev-type').value, color });
       state.events.sort((a, b) => a.date.localeCompare(b.date));
+      calYear = Number(date.slice(0, 4)) || calYear;
       document.getElementById('ev-title').value = '';
-      document.getElementById('ev-date').value = '';
       saveState();
     }
     function delEvent(id) {
-      state.events = state.events.filter(e => e.id !== id);
+      const idx = state.events.findIndex(e => e.id === id);
+      if (idx === -1) return;
+      const [item] = state.events.splice(idx, 1);
+      pushUndo('event', item.title, item, idx);
       saveState();
+    }
+
+    function renderCalendar() {
+      document.getElementById('cal-year-label').textContent = calYear;
+      const byDate = {};
+      state.events.forEach(e => {
+        if (!byDate[e.date]) byDate[e.date] = [];
+        byDate[e.date].push(e);
+      });
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const dows = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+      let html = '';
+      for (let m = 0; m < 12; m++) {
+        const monthName = new Date(calYear, m, 1).toLocaleDateString('es-AR', { month: 'long' });
+        const firstDow = (new Date(calYear, m, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(calYear, m + 1, 0).getDate();
+        html += `<div class="month-card"><div class="month-title">${monthName}</div><div class="dow-row">${dows.map(d => `<span>${d}</span>`).join('')}</div><div class="days-grid">`;
+        for (let i = 0; i < firstDow; i++) html += `<div class="day-cell empty"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${calYear}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const evs = byDate[iso] || [];
+          const cls = ['day-cell', iso === todayIso ? 'today' : '', iso === selectedDay ? 'selected' : ''].filter(Boolean).join(' ');
+          const dots = evs.slice(0, 3).map(e => `<i style="background:${e.color || '#6E1C2F'}"></i>`).join('');
+          html += `<div class="${cls}" onclick="onDayClick('${iso}')" title="${evs.map(e => e.title).join(', ')}">${d}${dots ? `<span class="day-dots">${dots}</span>` : ''}</div>`;
+        }
+        html += `</div></div>`;
+      }
+      document.getElementById('year-grid').innerHTML = html;
+    }
+    function onDayClick(iso) {
+      document.getElementById('ev-date').value = iso;
+      selectDay(iso);
     }
 
     // Schedule
     function addSchedule() {
-      const day = document.getElementById('sc-day').value;
       const time = document.getElementById('sc-time').value.trim();
       const mat = document.getElementById('sc-mat').value.trim();
-      const room = document.getElementById('sc-room').value.trim();
       if (!time || !mat) return;
-      state.schedule.push({ id: Date.now(), day, time, mat, room });
+      state.schedule.push({ id: Date.now(), day: document.getElementById('sc-day').value, time, mat, room: document.getElementById('sc-room').value.trim() });
       document.getElementById('sc-time').value = '';
       document.getElementById('sc-mat').value = '';
       document.getElementById('sc-room').value = '';
       saveState();
     }
     function delSchedule(id) {
-      state.schedule = state.schedule.filter(s => s.id !== id);
+      const idx = state.schedule.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const [item] = state.schedule.splice(idx, 1);
+      pushUndo('schedule', item.mat, item, idx);
       saveState();
     }
 
-    // Drive Embed
+    // Drive
     function extractDriveId(input) {
       const m = input.match(/\/folders\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/);
       return m ? m[1] : input.trim();
@@ -774,9 +716,8 @@
       const name = document.getElementById('drive-name').value.trim();
       const raw = document.getElementById('drive-url').value.trim();
       if (!name || !raw) return;
-      const folderId = extractDriveId(raw);
       const id = Date.now();
-      state.drives.push({ id, name, folderId });
+      state.drives.push({ id, name, folderId: extractDriveId(raw) });
       state.activeDriveId = id;
       document.getElementById('drive-name').value = '';
       document.getElementById('drive-url').value = '';
@@ -784,8 +725,27 @@
     }
     function selectDrive(id) { state.activeDriveId = id; saveState(); }
     function delDrive(id) {
-      state.drives = state.drives.filter(d => d.id !== id);
+      const idx = state.drives.findIndex(d => d.id === id);
+      if (idx === -1) return;
+      const [item] = state.drives.splice(idx, 1);
       if (state.activeDriveId === id) state.activeDriveId = state.drives[0]?.id || null;
+      pushUndo('drive', item.name, item, idx);
+      saveState();
+    }
+
+    // Proposals
+    function addProp() {
+      const title = document.getElementById('prop-title').value.trim();
+      if (!title) return;
+      state.proposals.unshift({ id: Date.now(), title, status: document.getElementById('prop-status').value });
+      document.getElementById('prop-title').value = '';
+      saveState();
+    }
+    function delProp(id) {
+      const idx = state.proposals.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const [item] = state.proposals.splice(idx, 1);
+      pushUndo('prop', item.title, item, idx);
       saveState();
     }
 
@@ -802,13 +762,8 @@
       if (!file) return;
       const r = new FileReader();
       r.onload = () => {
-        try {
-          state = { ...defaultData, ...JSON.parse(r.result) };
-          saveState();
-          alert('Datos importados correctamente.');
-        } catch {
-          alert('El archivo no es válido.');
-        }
+        try { state = { ...defaultData, ...JSON.parse(r.result) }; saveState(); alert('Datos importados.'); }
+        catch { alert('Archivo inválido.'); }
       };
       r.readAsText(file);
     }
@@ -819,8 +774,32 @@
       return 'warn';
     }
 
+    function renderEvents() {
+      const q = (document.getElementById('global-search')?.value || '').toLowerCase();
+      const filtered = state.events.filter(e => {
+        const matchDay = !selectedDay || e.date === selectedDay;
+        const matchQ = !q || e.title.toLowerCase().includes(q) || e.type.toLowerCase().includes(q);
+        return matchDay && matchQ;
+      });
+      document.getElementById('selected-day-title').textContent = selectedDay ? `Fechas del ${selectedDay}` : 'Fechas cargadas';
+      document.getElementById('clear-day-filter').style.display = selectedDay ? 'inline-block' : 'none';
+      document.getElementById('events-list').innerHTML = filtered.length
+        ? filtered.map(e => `
+          <div class="task-item">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="color-dot" style="background:${e.color || '#6E1C2F'}"></span>
+              <div><b>${e.title}</b> <span style="color:var(--muted);font-size:13px;">— ${e.date}</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tag">${e.type}</span>
+              <button class="btn-danger" onclick="delEvent(${e.id})">✕</button>
+            </div>
+          </div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">No hay fechas para este filtro.</p>';
+    }
+
     function renderAll() {
-      // Tasks
+      const q = (document.getElementById('global-search')?.value || '').toLowerCase();
       const pending = state.tasks.filter(t => !t.done).length;
       const done = state.tasks.filter(t => t.done).length;
       const total = state.tasks.length;
@@ -831,8 +810,9 @@
       document.getElementById('progress-txt').textContent = `${pct}% (${done}/${total})`;
       document.getElementById('progress-bar').style.width = pct + '%';
 
-      document.getElementById('task-list').innerHTML = total
-        ? state.tasks.map(t => `
+      const tasksFiltered = state.tasks.filter(t => !q || t.text.toLowerCase().includes(q) || t.tag.toLowerCase().includes(q));
+      document.getElementById('task-list').innerHTML = tasksFiltered.length
+        ? tasksFiltered.map(t => `
           <div class="task-item ${t.done ? 'done' : ''}">
             <div class="task-left">
               <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
@@ -843,15 +823,13 @@
               <button class="btn-danger" onclick="delTask(${t.id})">✕</button>
             </div>
           </div>`).join('')
-        : '<p style="font-size:13px;color:var(--muted);">No hay tareas cargadas.</p>';
+        : '<p style="font-size:13px;color:var(--muted);">No hay tareas que coincidan.</p>';
 
-      // Study hours
       const spct = Math.min(100, Math.round((state.studyHours / 3) * 100));
       document.getElementById('study-bar').style.width = spct + '%';
       document.getElementById('study-detail').textContent = `${state.studyHours} hs de 3 hs`;
       document.getElementById('study-badge').textContent = `Objetivo diario: ${state.studyHours} / 3 hs`;
 
-      // Next event stat
       const today = new Date(); today.setHours(0,0,0,0);
       const upcoming = state.events.filter(e => new Date(e.date + 'T00:00:00') >= today);
       if (upcoming.length) {
@@ -866,13 +844,16 @@
       document.getElementById('upcoming-mini').innerHTML = upcoming.length
         ? upcoming.slice(0, 3).map(e => `
           <div class="task-item">
-            <span><b>${e.title}</b><br><small style="color:var(--muted);">${e.date}</small></span>
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="color-dot" style="background:${e.color || '#6E1C2F'}"></span>
+              <span><b>${e.title}</b><br><small style="color:var(--muted);">${e.date}</small></span>
+            </span>
             <span class="tag">${e.type}</span>
           </div>`).join('')
-        : '<p style="font-size:13px;color:var(--muted);">Agregá tus fechas en la pestaña "Fechas y exámenes".</p>';
+        : '<p style="font-size:13px;color:var(--muted);">Cargá fechas en el Calendario anual.</p>';
 
-      // Materias
-      document.getElementById('materias-grid').innerHTML = state.materias.map(m => `
+      const matsFiltered = state.materias.filter(m => !q || m.name.toLowerCase().includes(q) || m.status.toLowerCase().includes(q));
+      document.getElementById('materias-grid').innerHTML = matsFiltered.map(m => `
         <div class="materia-card">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
             <h4>${m.name}</h4>
@@ -882,33 +863,12 @@
           ${m.note ? `<div class="materia-meta">${m.note}</div>` : ''}
         </div>`).join('');
 
-      // Events
-      document.getElementById('events-list').innerHTML = state.events.length
-        ? state.events.map(e => `
-          <div class="task-item">
-            <div><b>${e.title}</b> <span style="color:var(--muted);font-size:13px;">— ${e.date}</span></div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="tag">${e.type}</span>
-              <button class="btn-danger" onclick="delEvent(${e.id})">✕</button>
-            </div>
-          </div>`).join('')
-        : '<p style="font-size:13px;color:var(--muted);">Todavía no cargaste fechas.</p>';
-
-      // Schedule
       document.getElementById('schedule-body').innerHTML = state.schedule.length
         ? state.schedule.map(s => `
-          <tr>
-            <td>${s.day}</td>
-            <td>${s.time}</td>
-            <td><b>${s.mat}</b></td>
-            <td>${s.room || '—'}</td>
-            <td><button class="btn-danger" onclick="delSchedule(${s.id})">✕</button></td>
-          </tr>`).join('')
+          <tr><td>${s.day}</td><td>${s.time}</td><td><b>${s.mat}</b></td><td>${s.room || '—'}</td><td><button class="btn-danger" onclick="delSchedule(${s.id})">✕</button></td></tr>`).join('')
         : '<tr><td colspan="5" style="color:var(--muted);">Sin horarios cargados aún.</td></tr>';
 
-      // Drive
-      const tabs = document.getElementById('drive-tabs');
-      tabs.innerHTML = state.drives.map(d => `
+      document.getElementById('drive-tabs').innerHTML = state.drives.map(d => `
         <div style="display:inline-flex;align-items:center;gap:4px;">
           <button class="${d.id === state.activeDriveId ? 'btn' : 'btn-soft'}" onclick="selectDrive(${d.id})">${d.name}</button>
           <button class="btn-danger" onclick="delDrive(${d.id})" title="Quitar">✕</button>
@@ -925,13 +885,24 @@
         frame.style.display = 'none';
         empty.style.display = 'block';
       }
+
+      document.getElementById('prop-list').innerHTML = state.proposals.length
+        ? state.proposals.map(p => `
+          <div class="task-item">
+            <span><b>${p.title}</b></span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="tag">${p.status}</span>
+              <button class="btn-danger" onclick="delProp(${p.id})">✕</button>
+            </div>
+          </div>`).join('')
+        : '<p style="font-size:13px;color:var(--muted);">Sin propuestas cargadas.</p>';
+
+      renderCalendar();
+      renderEvents();
     }
 
     renderAll();
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   </script>
 </body>
 </html>
